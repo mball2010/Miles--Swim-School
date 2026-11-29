@@ -187,7 +187,39 @@ footer {
   padding: 25px;
 
 }
+.booking-form {
+  max-width: 600px;
+  margin: 30px auto 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  text-align: left;
+}
 
+.booking-form label {
+  font-weight: bold;
+}
+
+.booking-form input,
+.booking-form select,
+.booking-form textarea {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 16px;
+  font-family: Arial, sans-serif;
+}
+
+.booking-form button {
+  background: #0b5fa5;
+  color: white;
+  padding: 14px;
+  border: none;
+  border-radius: 6px;
+  font-size: 16px;
+  cursor: pointer;
+}
 </style>
 
 </head>
@@ -320,9 +352,61 @@ footer {
 
 <section id="contact">
 
-  <h2>Contact Us</h2>
+  <h2>Request a Swimming Lesson</h2>
 
-  <p>Interested in learning more? Get in touch with Miles Swim School.</p>
+  <p>Parents and guardians can use the form below to request a lesson. All requests are subject to approval.</p>
+
+  <form class="booking-form">
+
+    <label for="parent-name">Parent or Guardian Name</label>
+
+    <input type="text" id="parent-name" name="parent-name" placeholder="Enter your name" required>
+
+    <label for="email">Email Address</label>
+
+    <input type="email" id="email" name="email" placeholder="Enter your email" required>
+
+    <label for="lesson-type">Lesson Type</label>
+
+    <select id="lesson-type" name="lesson-type" required>
+
+      <option value="">Choose a lesson</option>
+
+      <option>Private Lessons</option>
+
+      <option>Group Lessons</option>
+
+      <option>Beginner Lessons</option>
+
+      <option>Advanced Lessons</option>
+
+    </select>
+
+    <label for="location">Preferred Location</label>
+
+    <select id="location" name="location" required>
+
+      <option value="">Choose a location</option>
+
+      <option>BC Ponds</option>
+
+      <option>Other BC Pool</option>
+
+    </select>
+
+    <label for="preferred-date">Preferred Date</label>
+
+    <input type="date" id="preferred-date" name="preferred-date" required>
+
+    <label for="message">Additional Information</label>
+
+    <textarea id="message" name="message" rows="4" placeholder="Tell us anything else we should know"></textarea>
+
+    <button type="submit">Submit Lesson Request</button>
+
+    <p>Submitting this form does not confirm a booking.</p>
+
+  </form>
 
 </section>
 
