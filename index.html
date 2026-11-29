@@ -324,6 +324,49 @@ footer {
   font-size: 13px;
   opacity: 0.8;
 }
+
+/* Mobile-friendly layout */
+@media (max-width: 600px) {
+
+  header {
+    padding: 20px 12px;
+  }
+
+  nav {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+  }
+
+  nav a {
+    font-size: 14px;
+  }
+
+  section {
+    padding: 35px 18px;
+  }
+
+  section h2 {
+    font-size: 25px;
+  }
+
+  .coach-grid,
+  .location-grid,
+  .calendar-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .booking-form {
+    width: 100%;
+  }
+
+  .footer-links {
+    flex-direction: column;
+    gap: 14px;
+  }
+}
+
 </style>
 
 </head>
