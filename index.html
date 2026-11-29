@@ -232,6 +232,63 @@ footer {
   border-radius: 6px;
   margin-top: 12px;
   cursor: pointer;
+}.calendar-section {
+  margin-top: 40px;
+}
+
+.calendar-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 20px 0;
+}
+
+.calendar-legend span,
+.calendar-day p {
+  padding: 10px;
+  border-radius: 6px;
+  font-size: 14px;
+}
+
+.available-label,
+.available-slot {
+  background: #e1f5e8;
+  color: #176b35;
+}
+
+.pending-label,
+.pending-slot {
+  background: #fff2cc;
+  color: #8a6100;
+}
+
+.booked-label,
+.booked-slot {
+  background: #f9dddd;
+  color: #9b2525;
+}
+
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 15px;
+  margin-top: 20px;
+}
+
+.calendar-day {
+  background: white;
+  padding: 18px;
+  border-radius: 10px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+}
+
+.calendar-day h4 {
+  margin-bottom: 12px;
+  color: #0b5fa5;
+}
+
+.calendar-day p {
+  margin-bottom: 10px;
 }
 </style>
 
@@ -484,6 +541,80 @@ footer {
 
   </div>
 
+
+<div class="calendar-section">
+
+  <h3>Lesson Availability</h3>
+
+  <p>Check the schedule for available swimming lessons.</p>
+
+  <div class="calendar-legend">
+
+    <span class="available-label">Available</span>
+
+    <span class="pending-label">Pending</span>
+
+    <span class="booked-label">Booked</span>
+
+  </div>
+
+  <div class="calendar-grid">
+
+    <div class="calendar-day">
+
+      <h4>Monday</h4>
+
+      <p class="available-slot">10:00 AM – Available</p>
+
+      <p class="available-slot">2:00 PM – Available</p>
+
+    </div>
+
+    <div class="calendar-day">
+
+      <h4>Tuesday</h4>
+
+      <p class="pending-slot">11:00 AM – Pending</p>
+
+      <p class="available-slot">3:00 PM – Available</p>
+
+    </div>
+
+    <div class="calendar-day">
+
+      <h4>Wednesday</h4>
+
+      <p class="booked-slot">10:00 AM – Booked</p>
+
+      <p class="available-slot">1:00 PM – Available</p>
+
+    </div>
+
+    <div class="calendar-day">
+
+      <h4>Thursday</h4>
+
+      <p class="available-slot">11:00 AM – Available</p>
+
+      <p class="available-slot">3:00 PM – Available</p>
+
+    </div>
+
+    <div class="calendar-day">
+
+      <h4>Friday</h4>
+
+      <p class="available-slot">10:00 AM – Available</p>
+
+      <p class="booked-slot">2:00 PM – Booked</p>
+
+    </div>
+
+  </div>
+
+</div>
+
+</section>
 </section>
 </body>
 
