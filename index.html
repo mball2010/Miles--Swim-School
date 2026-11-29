@@ -220,6 +220,19 @@ footer {
   font-size: 16px;
   cursor: pointer;
 }
+#admin {
+  background: #f1f6fb;
+}
+
+#admin button {
+  background: #0b5fa5;
+  color: white;
+  border: none;
+  padding: 11px 18px;
+  border-radius: 6px;
+  margin-top: 12px;
+  cursor: pointer;
+}
 </style>
 
 </head>
@@ -418,6 +431,60 @@ footer {
 
 </footer>
 
+
+<section id="admin">
+
+  <h2>Admin Dashboard</h2>
+
+  <p>Manage your swim school from one place.</p>
+
+  <div class="location-grid">
+
+    <div class="location-card">
+
+      <h3>Lesson Requests</h3>
+
+      <p>Review parent lesson requests.</p>
+
+      <p><strong>Pending:</strong> 0</p>
+
+      <button type="button">View Requests</button>
+
+    </div>
+
+    <div class="location-card">
+
+      <h3>Manage Coaches</h3>
+
+      <p>Add coaches, update profiles, and manage certifications.</p>
+
+      <button type="button">Manage Coaches</button>
+
+    </div>
+
+    <div class="location-card">
+
+      <h3>Availability</h3>
+
+      <p>Manage available days and lesson times.</p>
+
+      <button type="button">Manage Schedule</button>
+
+    </div>
+
+    <div class="location-card">
+
+      <h3>Locations</h3>
+
+      <p>Manage the pools where lessons are offered.</p>
+
+      <button type="button">Manage Locations</button>
+
+    </div>
+
+  </div>
+
+</section>
 </body>
 
 </html>
