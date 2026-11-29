@@ -12,7 +12,49 @@
 
 <title>Miles Swim School</title>
 
-<style>
+.coach-grid {
+
+  display: grid;
+
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+
+  gap: 22px;
+
+  margin-top: 30px;
+
+}
+
+.coach-card {
+
+  background: white;
+
+  padding: 28px;
+
+  border-radius: 12px;
+
+  box-shadow: 0 4px 15px rgba(0,0,0,0.07);
+
+  text-align: left;
+
+}
+
+.coach-card h3 {
+
+  color: #0b5fa5;
+
+  margin-bottom: 15px;
+
+  font-size: 22px;
+
+}
+
+.coach-card p {
+
+  margin-bottom: 12px;
+
+  line-height: 1.6;
+
+} <style>
 
 * {
 
@@ -180,13 +222,43 @@ footer {
 
 </div>
 
+
+
 <section id="about">
 
-  <h2>About Miles Swim School</h2>
+  <h2>Meet Our Coaches</h2>
 
-  <p>We are dedicated to helping swimmers develop their skills and confidence in the water.</p>
+  <p>Our instructors are dedicated to helping swimmers build confidence and develop their abilities.</p>
 
-</section>
+  <div class="coach-grid">
+
+    <div class="coach-card">
+
+      <h3>Miles Ball</h3>
+
+      <p><strong>Position:</strong> Manager of BC Ponds</p>
+
+      <p><strong>Certifications:</strong> Ellis Lifeguard, CPR and First Aid; American Red Cross Lifeguard, CPR and First Aid</p>
+
+      <p><strong>Locations:</strong> Primarily BC Ponds, plus all BC pools</p>
+
+      <p><strong>About:</strong> Bio coming soon.</p>
+
+    </div>
+
+    <div class="coach-card">
+
+      <h3>Additional Coach</h3>
+
+      <p>Coach information coming soon.</p>
+
+    </div>
+
+    <div class="coach-card">
+
+      <h3>Additional Coach</h3>
+
+      <p>Coach information coming soon.</p>
 
 <section id="lessons">
 
