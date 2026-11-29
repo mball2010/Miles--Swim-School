@@ -6,53 +6,209 @@
 
 <head>
 
-  <meta charset="UTF-8">
+<meta charset="UTF-8">
 
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <title>Miles Swim School</title>
+<title>Miles Swim School</title>
 
-  <style>
+<style>
 
-    * {
+* {
 
-      box-sizing: border-box;
+  margin: 0;
 
-      margin: 0;
+  padding: 0;
 
-      padding: 0;
+  box-sizing: border-box;
 
-    }
+}
 
-    body {
+body {
 
-      font-family: Arial, sans-serif;
+  font-family: Arial, sans-serif;
 
-      background: #ffffff;
+  background: #f4f8fc;
 
-      color: #172033;
+  color: #172b45;
 
-    }
+}
 
-  </style>
+header {
+
+  background: #082b50;
+
+  color: white;
+
+  padding: 25px 7%;
+
+}
+
+header h1 {
+
+  font-size: 26px;
+
+}
+
+nav {
+
+  margin-top: 18px;
+
+  display: flex;
+
+  gap: 25px;
+
+  flex-wrap: wrap;
+
+}
+
+nav a {
+
+  color: white;
+
+  text-decoration: none;
+
+  font-size: 15px;
+
+}
+
+.hero {
+
+  background: #0b5fa5;
+
+  color: white;
+
+  padding: 90px 7%;
+
+  text-align: center;
+
+}
+
+.hero h2 {
+
+  font-size: 38px;
+
+  margin-bottom: 18px;
+
+}
+
+.hero p {
+
+  font-size: 18px;
+
+  margin-bottom: 30px;
+
+}
+
+.button {
+
+  display: inline-block;
+
+  background: white;
+
+  color: #084477;
+
+  padding: 15px 28px;
+
+  border-radius: 8px;
+
+  text-decoration: none;
+
+  font-weight: bold;
+
+}
+
+section {
+
+  padding: 65px 7%;
+
+  text-align: center;
+
+}
+
+section h2 {
+
+  font-size: 30px;
+
+  margin-bottom: 18px;
+
+}
+
+footer {
+
+  background: #082b50;
+
+  color: white;
+
+  text-align: center;
+
+  padding: 25px;
+
+}
+
+</style>
 
 </head>
 
 <body>
 
-  <header>
+<header>
 
-    <h1>Miles Swim School</h1>
+  <h1>Miles Swim School</h1>
 
-  </header>
+  <nav>
 
-  <main>
+    <a href="#home">Home</a>
 
-    <h2>Welcome to Miles Swim School</h2>
+    <a href="#about">About</a>
 
-    <p>Your swimming journey starts here.</p>
+    <a href="#lessons">Lessons</a>
 
-  </main>
+    <a href="#contact">Contact</a>
+
+  </nav>
+
+</header>
+
+<div class="hero" id="home">
+
+  <h2>Welcome to Miles Swim School</h2>
+
+  <p>Building confidence, developing skills, and making swimming enjoyable.</p>
+
+  <a href="#lessons" class="button">Explore Lessons</a>
+
+</div>
+
+<section id="about">
+
+  <h2>About Miles Swim School</h2>
+
+  <p>We are dedicated to helping swimmers develop their skills and confidence in the water.</p>
+
+</section>
+
+<section id="lessons">
+
+  <h2>Swimming Lessons</h2>
+
+  <p>Discover swimming instruction designed to help swimmers grow and improve.</p>
+
+</section>
+
+<section id="contact">
+
+  <h2>Contact Us</h2>
+
+  <p>Interested in learning more? Get in touch with Miles Swim School.</p>
+
+</section>
+
+<footer>
+
+  <p>© 2026 Miles Swim School. All rights reserved.</p>
+
+</footer>
 
 </body>
 
