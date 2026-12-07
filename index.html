@@ -741,7 +741,22 @@ footer {
   );
 
   console.log("Supabase connection initialized.");
+  const testStatus = document.createElement("p");
+  testStatus.textContent = "Testing database connection...";
+  document.body.appendChild(testStatus);
 
+  supabaseClient
+    .from("coaches")
+    .select("id, name")
+    .limit(5)
+    .then(({ data, error }) => {
+      if (error) {
+        testStatus.textContent = "Database error: " + error.message;
+      } else {
+        testStatus.textContent =
+          "Database connected! Coaches found: " + data.length;
+      }
+    });
 </script>
 </body>
 
