@@ -793,16 +793,14 @@ footer {
       ]);
 
       if (lessonsResult.error || locationsResult.error) {
+  const loadError = lessonsResult.error || locationsResult.error;
 
-        statusMessage.textContent =
+  statusMessage.textContent =
+    "Booking options error: " + loadError.message;
 
-          "Could not load booking options. Please try again later.";
-
-        console.error(lessonsResult.error || locationsResult.error);
-
-        return;
-
-      }
+  console.error(loadError);
+  return;
+}
 
       lessonSelect.replaceChildren(new Option("Choose a lesson", ""));
 
