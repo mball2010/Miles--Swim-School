@@ -728,9 +728,11 @@ footer {
 
 <script>
 
- const SUPABASE_URL = "https://lrnzcpyjkvtidwgikkzw.supabase.co";
+  const SUPABASE_URL = "https://lrnzcpyjkvtidwgikkzw.supabase.co";
 
-  const SUPABASE_KEY = "sb_publishable_Cf3fsrGDg1TCBv9q057Dog_zYQKi_F3";
+  // Keep your existing sb_publishable_ key here.
+
+  const SUPABASE_KEY = "PASTE_YOUR_EXISTING_PUBLISHABLE_KEY_HERE";
 
   const supabaseClient = window.supabase.createClient(
 
@@ -741,23 +743,163 @@ footer {
   );
 
   console.log("Supabase connection initialized.");
-  const testStatus = document.createElement("p");
-  testStatus.textContent = "Testing database connection...";
-  document.body.appendChild(testStatus);
 
-  supabaseClient
-    .from("coaches")
-    .select("id, name")
-    .limit(5)
-    .then(({ data, error }) => {
-      if (error) {
-        testStatus.textContent = "Database error: " + error.message;
-      } else {
-        testStatus.textContent =
-          "Database connected! Coaches found: " + data.length;
+  const bookingForm = document.querySelector(".booking-form");
+
+  if (bookingForm) {
+
+    const lessonSelect = document.getElementById("lesson-type");
+
+    const locationSelect = document.getElementById("location");
+
+    const statusMessage = document.createElement("p");
+
+    statusMessage.id = "booking-status";
+
+    statusMessage.setAttribute("role", "status");
+
+    statusMessage.setAttribute("aria-live", "polite");
+
+    bookingForm.appendChild(statusMessage);
+
+    let dropdownsLoaded = false;
+
+    async function loadBookingOptions() {
+
+      statusMessage.textContent = "Loading lesson options...";
+
+      const [lessonsResult, locationsResult] = await Promise.all([
+
+        supabaseClient
+
+          .from("lesson_types")
+
+          .select("id, name")
+
+          .eq("active", true)
+
+          .order("name"),
+
+        supabaseClient
+
+          .from("locations")
+
+          .select("id, name")
+
+          .eq("active", true)
+
+          .order("name")
+
+      ]);
+
+      if (lessonsResult.error || locationsResult.error) {
+
+        statusMessage.textContent =
+
+          "Could not load booking options. Please try again later.";
+
+        console.error(lessonsResult.error || locationsResult.error);
+
+        return;
+
       }
+
+      lessonSelect.replaceChildren(new Option("Choose a lesson", ""));
+
+      locationSelect.replaceChildren(new Option("Choose a location", ""));
+
+      lessonsResult.data.forEach((lesson) => {
+
+        lessonSelect.add(new Option(lesson.name, lesson.id));
+
+      });
+
+      locationsResult.data.forEach((location) => {
+
+        locationSelect.add(new Option(location.name, location.id));
+
+      });
+
+      dropdownsLoaded = true;
+
+      statusMessage.textContent = "";
+
+    }
+
+    loadBookingOptions();
+
+    bookingForm.addEventListener("submit", async (event) => {
+
+      event.preventDefault();
+
+      if (!dropdownsLoaded) {
+
+        statusMessage.textContent =
+
+          "Please wait for the booking options to finish loading.";
+
+        return;
+
+      }
+
+      const submitButton = bookingForm.querySelector(
+
+        'button[type="submit"]'
+
+      );
+
+      submitButton.disabled = true;
+
+      statusMessage.textContent = "Submitting your lesson request...";
+
+      const request = {
+
+        parent_name: document.getElementById("parent-name").value.trim(),
+
+        parent_email: document.getElementById("email").value.trim(),
+
+        lesson_type_id: lessonSelect.value,
+
+        location_id: locationSelect.value,
+
+        preferred_date: document.getElementById("preferred-date").value,
+
+        message: document.getElementById("message").value.trim()
+
+      };
+
+      const { error } = await supabaseClient
+
+        .from("lesson_requests")
+
+        .insert(request);
+
+      submitButton.disabled = false;
+
+      if (error) {
+
+        console.error("Booking error:", error);
+
+        statusMessage.textContent =
+
+          "Sorry, your request could not be submitted. Please try again.";
+
+        return;
+
+      }
+
+      statusMessage.textContent =
+
+        "Your lesson request was submitted successfully! It is pending approval.";
+
+      bookingForm.reset();
+
     });
+
+  }
+
 </script>
+
 </body>
 
 </html>
