@@ -919,7 +919,71 @@ footer {
     });
 
   }
+  // ADMIN LOGIN
+  const adminLoginForm = document.getElementById("admin-login-form");
+  const adminLoginBox = document.getElementById("admin-login");
+  const adminDashboard = document.getElementById("admin-dashboard");
+  const adminLoginStatus = document.getElementById("admin-login-status");
 
+  async function verifyAdmin() {
+    const { data, error } = await supabaseClient.rpc("is_admin");
+
+    if (error || data !== true) {
+      await supabaseClient.auth.signOut();
+      adminLoginStatus.textContent = "This account is not authorized as an administrator.";
+      return false;
+    }
+
+    adminLoginBox.hidden = true;
+    adminDashboard.hidden = false;
+    return true;
+  }
+
+  if (adminLoginForm) {
+    adminLoginForm.addEventListener("submit", async (event) => {
+      event.preventDefault();
+
+      adminLoginStatus.textContent = "Logging in...";
+
+      const email = document.getElementById("admin-email").value.trim();
+      const password = document.getElementById("admin-password").value;
+
+      const { error } = await supabaseClient.auth.signInWithPassword({
+        email,
+        password
+      });
+
+      if (error) {
+        adminLoginStatus.textContent = "Login failed. Check your email and password.";
+        return;
+      }
+
+      const authorized = await verifyAdmin();
+
+      if (authorized) {
+        adminLoginStatus.textContent = "";
+      }
+    });
+
+    const logoutButton = document.createElement("button");
+    logoutButton.type = "button";
+    logoutButton.textContent = "Log Out";
+    logoutButton.addEventListener("click", async () => {
+      await supabaseClient.auth.signOut();
+      adminDashboard.hidden = true;
+      adminLoginBox.hidden = false;
+      adminLoginForm.reset();
+      adminLoginStatus.textContent = "You have been logged out.";
+    });
+
+    adminDashboard.prepend(logoutButton);
+
+    supabaseClient.auth.getSession().then(async ({ data }) => {
+      if (data.session) {
+        await verifyAdmin();
+      }
+    });
+  }
 </script>
 
 </body>
