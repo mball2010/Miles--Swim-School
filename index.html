@@ -463,17 +463,21 @@ footer {
 
       <p><strong>Price:</strong> Coming soon</p>
 
-    </div>
+  <div class="location-card">
 
-    <div class="location-card">
+  <h3>Lesson Requests</h3>
 
-      <h3>Group Lessons</h3>
+  <p>Review parent lesson requests.</p>
 
-      <p>Small-group instruction where swimmers can learn and improve together.</p>
+  <p><strong>Pending:</strong> <span id="pending-request-count">0</span></p>
 
-      <p><strong>Price:</strong> Coming soon</p>
+  <button type="button" id="view-requests-button">
 
-    </div>
+    View Requests
+
+  </button>
+
+</div>
 
     <div class="location-card">
 
@@ -641,7 +645,23 @@ footer {
 
   </div>
 
+<div id="lesson-requests-panel" hidden>
 
+  <h3>Parent Lesson Requests</h3>
+
+  <button type="button" id="close-requests-button">
+
+    Close Requests
+
+  </button>
+
+  <div id="lesson-requests-list">
+
+    <p>Lesson requests will appear here.</p>
+
+  </div>
+
+</div>
 <div class="calendar-section">
 
   <h3>Lesson Availability</h3>
@@ -935,8 +955,9 @@ footer {
     }
 
     adminLoginBox.hidden = true;
-    adminDashboard.hidden = false;
-    return true;
+  adminDashboard.hidden = false;
+await loadPendingRequestCount();
+return true;
   }
 
   if (adminLoginForm) {
@@ -983,7 +1004,97 @@ footer {
         await verifyAdmin();
       }
     });
+  }  // LESSON REQUEST MANAGEMENT
+
+  async function loadPendingRequestCount() {
+    const { count, error } = await supabaseClient
+      .from("lesson_requests")
+      .select("id", { count: "exact", head: true })
+      .eq("status", "pending");
+
+    const countDisplay = document.getElementById("pending-request-count");
+
+    if (!error && countDisplay) {
+      countDisplay.textContent = count ?? 0;
+    }
   }
+
+  async function loadLessonRequests() {
+    const requestsList = document.getElementById("lesson-requests-list");
+
+    requestsList.textContent = "Loading lesson requests...";
+
+    const { data: requests, error } = await supabaseClient
+      .from("lesson_requests")
+      .select("*")
+      .order("created_at", { ascending: false });
+
+    if (error) {
+      requestsList.textContent = "Could not load requests. Please try again.";
+      console.error(error);
+      return;
+    }
+
+    const { data: lessons } = await supabaseClient
+      .from("lesson_types")
+      .select("id, name");
+
+    const { data: locations } = await supabaseClient
+      .from("locations")
+      .select("id, name");
+
+    const lessonNames = Object.fromEntries(
+      (lessons || []).map(item => [item.id, item.name])
+    );
+
+    const locationNames = Object.fromEntries(
+      (locations || []).map(item => [item.id, item.name])
+    );
+
+    requestsList.replaceChildren();
+
+    if (!requests || requests.length === 0) {
+      requestsList.textContent = "There are no lesson requests yet.";
+      await loadPendingRequestCount();
+      return;
+    }
+
+    requests.forEach(request => {
+      const card = document.createElement("div");
+      card.className = "location-card";
+
+      const details = [
+        "Parent: " + request.parent_name,
+        "Email: " + request.parent_email,
+        "Lesson: " + (lessonNames[request.lesson_type_id] || "Unknown"),
+        "Location: " + (locationNames[request.location_id] || "Unknown"),
+        "Preferred date: " + request.preferred_date,
+        "Status: " + request.status,
+        "Additional information: " + (request.message || "None")
+      ];
+
+      details.forEach(detail => {
+        const paragraph = document.createElement("p");
+        paragraph.textContent = detail;
+        card.appendChild(paragraph);
+      });
+
+      requestsList.appendChild(card);
+    });
+
+    await loadPendingRequestCount();
+  }
+
+  document.getElementById("view-requests-button")
+    .addEventListener("click", async () => {
+      document.getElementById("lesson-requests-panel").hidden = false;
+      await loadLessonRequests();
+    });
+
+  document.getElementById("close-requests-button")
+    .addEventListener("click", () => {
+      document.getElementById("lesson-requests-panel").hidden = true;
+    });
 </script>
 
 </body>
