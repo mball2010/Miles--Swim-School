@@ -1088,10 +1088,11 @@ return true;
   }
 
   document.getElementById("view-requests-button")
-    .addEventListener("click", async () => {
-      document.getElementById("lesson-requests-panel").hidden = false;
-      await loadLessonRequests();
-    });
+  .addEventListener("click", async () => {
+    alert("View Requests button clicked!");
+    document.getElementById("lesson-requests-panel").hidden = false;
+    await loadLessonRequests();
+  });
 
   document.getElementById("close-requests-button")
     .addEventListener("click", () => {
