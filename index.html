@@ -1004,7 +1004,9 @@ return true;
         await verifyAdmin();
       }
     });
-  }  // LESSON REQUEST MANAGEMENT
+}
+
+// LESSON REQUEST MANAGEMENT
 
   async function loadPendingRequestCount() {
     const { count, error } = await supabaseClient
