@@ -1077,29 +1077,96 @@ return true;
 
       details.forEach(detail => {
         const paragraph = document.createElement("p");
-        paragraph.textContent = detail;
+         paragraph.textContent =
+          label + ": " + (value || "Not provided");
+
         card.appendChild(paragraph);
-      });
+
+      }
+
+      addDetail("Email", request.parent_email);
+      addDetail("Lesson Type", request.lesson_type_id);
+      addDetail("Location", request.location_id);
+      addDetail("Preferred Date", request.preferred_date);
+      addDetail("Additional Information", request.message);
+      addDetail("Status", request.status);
+
+      if (request.status === "pending") {
+
+        const approveButton =
+          document.createElement("button");
+
+        approveButton.textContent = "Approve";
+        approveButton.className = "approve";
+
+        approveButton.addEventListener("click", async function() {
+
+          await updateRequestStatus(request.id, "approved");
+
+        });
+
+        const rejectButton =
+          document.createElement("button");
+
+        rejectButton.textContent = "Reject";
+        rejectButton.className = "reject";
+
+        rejectButton.addEventListener("click", async function() {
+
+          await updateRequestStatus(request.id, "rejected");
+
+        });
+
+        card.appendChild(approveButton);
+        card.appendChild(rejectButton);
+
+      }
 
       requestsList.appendChild(card);
+
     });
 
-    await loadPendingRequestCount();
+  } catch (error) {
+
+    requestsList.textContent =
+      "Error loading requests: " + error.message;
+
   }
 
-  document.getElementById("view-requests-button")
-  .addEventListener("click", async () => {
-    alert("View Requests button clicked!");
-    document.getElementById("lesson-requests-panel").hidden = false;
-    await loadLessonRequests();
-  });
+}
 
-  document.getElementById("close-requests-button")
-    .addEventListener("click", () => {
-      document.getElementById("lesson-requests-panel").hidden = true;
-    });
+
+// UPDATE REQUEST STATUS
+
+async function updateRequestStatus(id, newStatus) {
+
+  try {
+
+    const { error } = await supabaseClient
+      .from("lesson_requests")
+      .update({ status: newStatus })
+      .eq("id", id);
+
+    if (error) throw error;
+
+    await loadLessonRequests();
+    await loadPendingRequestCount();
+
+  } catch (error) {
+
+    alert("Error updating request: " + error.message);
+
+  }
+
+}
+
+
+// START WEBSITE
+
+loadBookingOptions();
+verifyAdmin();
+
 </script>
 
 </body>
-
 </html>
