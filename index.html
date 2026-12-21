@@ -48,7 +48,6 @@
 
 }
 
- <style>
 
 * {
 
@@ -435,11 +434,17 @@ footer {
 
     </div>
 
-    <div class="coach-card">
+<div class="coach-card">
 
-      <h3>Additional Coach</h3>
+  <h3>Additional Coach</h3>
 
-      <p>Coach information coming soon.</p>
+  <p>Coach information coming soon.</p>
+
+</div>
+
+</div>
+
+</section>
 
 <section id="lessons">
 
@@ -457,25 +462,26 @@ footer {
 
     <div class="location-card">
 
-      <h3>Private Lessons</h3>
 
-      <p>One-on-one instruction focused on the swimmer's individual goals.</p>
+  <h3>Private Lessons</h3>
 
-      <p><strong>Price:</strong> Coming soon</p>
+  <p>One-on-one instruction focused on the swimmer's individual goals.</p>
 
+  <p><strong>Price:</strong> Coming soon</p>
 
+</div>
 
-    <div class="location-card">
+<div class="location-card">
 
-      <h3>Beginner Lessons</h3>
+  <h3>Beginner Lessons</h3>
 
-      <p>Build water confidence and learn foundational swimming skills.</p>
+  <p>Build water confidence and learn foundational swimming skills.</p>
 
-      <p><strong>Price:</strong> Coming soon</p>
+  <p><strong>Price:</strong> Coming soon</p>
 
-    </div>
+</div>
 
-    <div class="location-card">
+<div class="location-card">
 
       <h3>Advanced Lessons</h3>
 
@@ -544,7 +550,7 @@ footer {
     <button type="submit">Submit Lesson Request</button>
 
     <p>Submitting this form does not confirm a booking.</p>
-
+<p id="booking-status" role="status" aria-live="polite"></p>
   </form>
 
 </section>
@@ -583,21 +589,29 @@ footer {
 <div id="admin-dashboard" hidden>
   <h2>Admin Dashboard</h2>
 
-  <p>Manage your swim school from one place.</p>
+ <p>Manage your swim school from one place.</p>
 
-  <div class="location-grid">
+<div class="location-grid">
 
-    <div class="location-card">
+<div class="location-card">
 
-      <h3>Lesson Requests</h3>
+  <h3>Lesson Requests</h3>
 
-      <p>Review parent lesson requests.</p>
+  <p>Review parent lesson requests.</p>
 
-      <p><strong>Pending:</strong> 0</p>
+  <p><strong>Pending:</strong>
 
-      <button type="button">View Requests</button>
+    <span id="pending-request-count">0</span>
 
-    </div>
+  </p>
+
+  <button type="button" id="view-requests-button">
+
+    View Requests
+
+  </button>
+
+</div>
 
     <div class="location-card">
 
@@ -629,7 +643,7 @@ footer {
 
     </div>
 
-  </div>
+</div>
 
 <div id="lesson-requests-panel" hidden>
 
@@ -1008,120 +1022,149 @@ return true;
   }
 
   async function loadLessonRequests() {
-    const requestsList = document.getElementById("lesson-requests-list");
 
-    requestsList.textContent = "Loading lesson requests...";
+  const requestsList =
+    document.getElementById("lesson-requests-list");
 
-    const { data: requests, error } = await supabaseClient
-      .from("lesson_requests")
-      .select("*")
-      .order("created_at", { ascending: false });
+  requestsList.textContent = "Loading requests...";
 
-    if (error) {
-      requestsList.textContent = "Could not load requests. Please try again.";
-      console.error(error);
-      return;
-    }
+  const { data: requests, error } = await supabaseClient
+    .from("lesson_requests")
+    .select("*")
+    .order("created_at", { ascending: false });
 
-    const { data: lessons } = await supabaseClient
-      .from("lesson_types")
-      .select("id, name");
+  if (error) {
+    requestsList.textContent = error.message;
+    return;
+  }
 
-    const { data: locations } = await supabaseClient
-      .from("locations")
-      .select("id, name");
+  const { data: lessons } = await supabaseClient
+    .from("lesson_types")
+    .select("id, name");
 
-    const lessonNames = Object.fromEntries(
-      (lessons || []).map(item => [item.id, item.name])
-    );
+  const { data: locations } = await supabaseClient
+    .from("locations")
+    .select("id, name");
 
-    const locationNames = Object.fromEntries(
-      (locations || []).map(item => [item.id, item.name])
-    );
+  const lessonNames = Object.fromEntries(
+    (lessons || []).map(item => [item.id, item.name])
+  );
 
-    requestsList.replaceChildren();
+  const locationNames = Object.fromEntries(
+    (locations || []).map(item => [item.id, item.name])
+  );
 
-    if (!requests || requests.length === 0) {
-      requestsList.textContent = "There are no lesson requests yet.";
-      await loadPendingRequestCount();
-      return;
-    }
+  requestsList.replaceChildren();
 
-    requests.forEach(request => {
-      const card = document.createElement("div");
-      card.className = "location-card";
+  if (!requests || requests.length === 0) {
 
-      const details = [
-        "Parent: " + request.parent_name,
-        "Email: " + request.parent_email,
-        "Lesson: " + (lessonNames[request.lesson_type_id] || "Unknown"),
-        "Location: " + (locationNames[request.location_id] || "Unknown"),
-        "Preferred date: " + request.preferred_date,
-        "Status: " + request.status,
-        "Additional information: " + (request.message || "None")
-      ];
+    requestsList.textContent =
+      "There are no lesson requests yet.";
 
-      details.forEach(detail => {
-        const paragraph = document.createElement("p");
-         paragraph.textContent =
-          label + ": " + (value || "Not provided");
+    return;
+  }
 
-        card.appendChild(paragraph);
+  requests.forEach(request => {
 
-      }
+    const card = document.createElement("div");
+    card.className = "location-card";
 
-      addDetail("Email", request.parent_email);
-      addDetail("Lesson Type", request.lesson_type_id);
-      addDetail("Location", request.location_id);
-      addDetail("Preferred Date", request.preferred_date);
-      addDetail("Additional Information", request.message);
-      addDetail("Status", request.status);
+    const heading = document.createElement("h3");
+    heading.textContent = request.parent_name;
 
-      if (request.status === "pending") {
+    card.appendChild(heading);
 
-        const approveButton =
-          document.createElement("button");
+    const details = [
+      "Email: " + request.parent_email,
+      "Lesson: " +
+        (lessonNames[request.lesson_type_id] || "Unknown"),
+      "Location: " +
+        (locationNames[request.location_id] || "Unknown"),
+      "Preferred Date: " + request.preferred_date,
+      "Status: " + request.status,
+      "Additional Information: " +
+        (request.message || "None")
+    ];
 
-        approveButton.textContent = "Approve";
-        approveButton.className = "approve";
+    details.forEach(detail => {
 
-        approveButton.addEventListener("click", async function() {
+      const paragraph = document.createElement("p");
+      paragraph.textContent = detail;
 
-          await updateRequestStatus(request.id, "approved");
-
-        });
-
-        const rejectButton =
-          document.createElement("button");
-
-        rejectButton.textContent = "Reject";
-        rejectButton.className = "reject";
-
-        rejectButton.addEventListener("click", async function() {
-
-          await updateRequestStatus(request.id, "rejected");
-
-        });
-
-        card.appendChild(approveButton);
-        card.appendChild(rejectButton);
-
-      }
-
-      requestsList.appendChild(card);
+      card.appendChild(paragraph);
 
     });
 
-  } catch (error) {
+    if (request.status === "pending") {
 
-    requestsList.textContent =
-      "Error loading requests: " + error.message;
+      const approveButton =
+        document.createElement("button");
 
-  }
+      approveButton.type = "button";
+      approveButton.textContent = "Approve";
+
+      approveButton.addEventListener("click", async () => {
+
+        await updateRequestStatus(
+          request.id, "approved"
+        );
+
+      });
+
+      const rejectButton =
+        document.createElement("button");
+
+      rejectButton.type = "button";
+      rejectButton.textContent = "Reject";
+
+      rejectButton.addEventListener("click", async () => {
+
+        await updateRequestStatus(
+          request.id, "rejected"
+        );
+
+      });
+
+      card.appendChild(approveButton);
+      card.appendChild(rejectButton);
+
+    }
+
+    requestsList.appendChild(card);
+
+  });
+
+  await loadPendingRequestCount();
 
 }
 
 
+// OPEN REQUESTS PANEL
+
+document.getElementById("view-requests-button")
+.addEventListener("click", async () => {
+
+  const panel =
+    document.getElementById("lesson-requests-panel");
+
+  panel.hidden = false;
+
+  await loadLessonRequests();
+
+  panel.scrollIntoView({ behavior: "smooth" });
+
+});
+
+
+// CLOSE REQUESTS PANEL
+
+document.getElementById("close-requests-button")
+.addEventListener("click", () => {
+
+  document.getElementById("lesson-requests-panel")
+    .hidden = true;
+
+});
 // UPDATE REQUEST STATUS
 
 async function updateRequestStatus(id, newStatus) {
@@ -1148,9 +1191,6 @@ async function updateRequestStatus(id, newStatus) {
 
 
 // START WEBSITE
-
-loadBookingOptions();
-verifyAdmin();
 
 </script>
 
