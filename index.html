@@ -1,400 +1,641 @@
 
 
-<!DOCTYPE html>
+<!doctype html>
 
 <html lang="en">
 
-<head> 
+<head>
 
-<meta charset="UTF-8">
+<meta charset="utf-8">
 
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 
-<title>Miles Swim School</title>
+<title>Miles’ Swim School</title>
+
 <style>
-.coach-grid {
 
-  display: grid;
+:root{
 
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  --navy:#123b59;
 
-  gap: 22px;
+  --blue:#1976a8;
 
-  margin-top: 30px;
+  --sky:#e8f6fc;
 
-}
+  --ink:#183042;
 
-.coach-card {
+  --muted:#627887;
 
-  background: white;
+  --line:#dce8ee;
 
-  padding: 28px;
+  --green:#16834a;
 
-  border-radius: 12px;
+  --amber:#b76b08;
 
-  box-shadow: 0 4px 15px rgba(0,0,0,0.07);
-
-  text-align: left;
+  --bg:#f7fbfd;
 
 }
 
-.coach-card h3 {
-#lesson-types .location-card h3 {
-  color: #0b5fa5;
-  font-size: 22px;
-  margin-bottom: 15px;
-}
-  color: #0b5fa5;
+*{box-sizing:border-box}
 
-  margin-bottom: 15px;
+body{
 
-  font-size: 22px;
+  margin:0;
 
-}
+  font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif;
 
+  color:var(--ink);
 
-* {
-
-  margin: 0;
-
-  padding: 0;
-
-  box-sizing: border-box;
+  background:var(--bg);
 
 }
 
-body {
+header{
 
-  font-family: Arial, sans-serif;
+  background:var(--navy);
 
-  background: #f4f8fc;
+  color:white;
 
-  color: #172b45;
+  padding:18px max(22px,calc((100% - 1120px)/2));
 
-}
+  display:flex;
 
-header {
+  align-items:center;
 
-  background: #082b50;
+  justify-content:space-between;
 
-  color: white;
+  gap:16px;
 
-  padding: 25px 7%;
-
-}
-
-header h1 {
-
-  font-size: 26px;
+  flex-wrap:wrap;
 
 }
 
-nav {
+.brand{
 
-  margin-top: 18px;
+  font-size:1.2rem;
 
-  display: flex;
+  font-weight:850;
 
-  gap: 25px;
-
-  flex-wrap: wrap;
+  letter-spacing:.02em;
 
 }
 
-nav a {
+.brand span{
 
-  color: white;
+  display:block;
 
-  text-decoration: none;
+  font-size:.72rem;
 
-  font-size: 15px;
+  font-weight:500;
 
-}
+  color:#c7e4f2;
 
-.hero {
+  letter-spacing:.12em;
 
-  background: #0b5fa5;
+  text-transform:uppercase;
 
-  color: white;
-
-  padding: 90px 7%;
-
-  text-align: center;
+  margin-top:3px;
 
 }
 
-.hero h2 {
+nav{
 
-  font-size: 38px;
+  display:flex;
 
-  margin-bottom: 18px;
+  gap:8px;
 
-}
-
-.hero p {
-
-  font-size: 18px;
-
-  margin-bottom: 30px;
+  flex-wrap:wrap;
 
 }
 
-.button {
+nav a{
 
-  display: inline-block;
+  color:#e9f6fc;
 
-  background: white;
+  text-decoration:none;
 
-  color: #084477;
+  padding:9px 11px;
 
-  padding: 15px 28px;
+  border-radius:9px;
 
-  border-radius: 8px;
-
-  text-decoration: none;
-
-  font-weight: bold;
+  font-size:.9rem;
 
 }
 
-section {
+nav a:hover{background:#ffffff20}
 
-  padding: 65px 7%;
+main{
 
-  text-align: center;
+  max-width:1120px;
 
-}
+  margin:auto;
 
-section h2 {
-
-  font-size: 30px;
-
-  margin-bottom: 18px;
+  padding:26px 20px 70px;
 
 }
 
-footer {
+.hero{
 
-  background: #082b50;
+  background:linear-gradient(115deg,#0d3451,#176b91);
 
-  color: white;
+  color:white;
 
-  text-align: center;
+  border-radius:22px;
 
-  padding: 25px;
+  padding:clamp(26px,5vw,56px);
+
+  display:grid;
+
+  grid-template-columns:1.4fr .8fr;
+
+  gap:25px;
+
+  align-items:center;
+
+  overflow:hidden;
 
 }
-.booking-form {
-  max-width: 600px;
-  margin: 30px auto 0;
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  text-align: left;
+
+.eyebrow{
+
+  text-transform:uppercase;
+
+  letter-spacing:.14em;
+
+  font-size:.72rem;
+
+  font-weight:800;
+
+  color:#a9dff3;
+
 }
 
-.booking-form label {
-  font-weight: bold;
+.hero h1{
+
+  font-size:clamp(2.3rem,5vw,4.2rem);
+
+  line-height:1.02;
+
+  margin:12px 0;
+
 }
 
-.booking-form input,
-.booking-form select,
-.booking-form textarea {
-  width: 100%;
-  padding: 12px;
-  border: 1px solid #ccc;
-  border-radius: 6px;
-  font-size: 16px;
-  font-family: Arial, sans-serif;
+.hero p{
+
+  max-width:540px;
+
+  color:#d8edf6;
+
+  line-height:1.6;
+
 }
 
-.booking-form button {
-  background: #0b5fa5;
-  color: white;
-  padding: 14px;
-  border: none;
-  border-radius: 6px;
-  font-size: 16px;
-  cursor: pointer;
-}
-#admin {
-  background: #f1f6fb;
-}
+.hero-art{
 
-#admin button {
-  background: #0b5fa5;
-  color: white;
-  border: none;
-  padding: 11px 18px;
-  border-radius: 6px;
-  margin-top: 12px;
-  cursor: pointer;
-}.calendar-section {
-  margin-top: 40px;
+  min-height:190px;
+
+  border-radius:18px;
+
+  background:radial-gradient(ellipse at 50% 100%,#76d4e9 0 18%,transparent 19%),linear-gradient(150deg,#54b6d2,#1c7099 55%,#104365);
+
+  display:grid;
+
+  place-items:center;
+
+  font-size:5rem;
+
 }
 
-.calendar-legend {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
-  margin: 20px 0;
+.btn{
+
+  border:0;
+
+  border-radius:11px;
+
+  padding:11px 16px;
+
+  background:var(--blue);
+
+  color:white;
+
+  font-weight:750;
+
+  cursor:pointer;
+
 }
 
-.calendar-legend span,
-.calendar-day p {
-  padding: 10px;
-  border-radius: 6px;
-  font-size: 14px;
+.btn:hover{filter:brightness(.94)}
+
+.btn.secondary{
+
+  background:white;
+
+  color:var(--navy);
+
+  border:1px solid var(--line);
+
 }
 
-.available-label,
-.available-slot {
-  background: #e1f5e8;
-  color: #176b35;
+.btn.dark{background:var(--navy)}
+
+.btn.small{padding:7px 10px;font-size:.83rem}
+
+section{margin-top:34px}
+
+.section-head{
+
+  display:flex;
+
+  justify-content:space-between;
+
+  align-items:end;
+
+  gap:12px;
+
+  flex-wrap:wrap;
+
+  margin-bottom:15px;
+
 }
 
-.pending-label,
-.pending-slot {
-  background: #fff2cc;
-  color: #8a6100;
+h2{
+
+  font-size:1.55rem;
+
+  margin:0;
+
+  color:var(--navy);
+
 }
 
-.booked-label,
-.booked-slot {
-  background: #f9dddd;
-  color: #9b2525;
+.sub{
+
+  color:var(--muted);
+
+  margin:6px 0 0;
+
+  line-height:1.5;
+
 }
 
-.calendar-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-  gap: 15px;
-  margin-top: 20px;
+.cards{
+
+  display:grid;
+
+  grid-template-columns:repeat(auto-fit,minmax(245px,1fr));
+
+  gap:14px;
+
 }
 
-.calendar-day {
-  background: white;
-  padding: 18px;
-  border-radius: 10px;
-  box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+.card{
+
+  background:white;
+
+  border:1px solid var(--line);
+
+  border-radius:16px;
+
+  padding:18px;
+
+  box-shadow:0 5px 18px #123b5908;
+
 }
 
-.calendar-day h4 {
-  margin-bottom: 12px;
-  color: #0b5fa5;
+.coach-top{
+
+  display:flex;
+
+  gap:13px;
+
+  align-items:center;
+
+  margin-bottom:14px;
+
 }
 
-.calendar-day p {
-  margin-bottom: 10px;
-}
-.site-footer {
-  background: #102d46;
-  color: white;
-  text-align: center;
-  padding: 40px 20px;
-  margin-top: 40px;
-}
+.avatar{
 
-.site-footer h2 {
-  color: white;
-  margin-bottom: 12px;
-}
+  width:54px;
 
-.footer-links {
-  display: flex;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: 20px;
-  margin: 25px 0;
+  height:54px;
+
+  border-radius:15px;
+
+  background:var(--sky);
+
+  display:grid;
+
+  place-items:center;
+
+  font-size:1.5rem;
+
+  color:var(--navy);
+
 }
 
-.footer-links a {
-  color: white;
-  text-decoration: none;
+.card h3{margin:0 0 3px}
+
+.muted{
+
+  color:var(--muted);
+
+  font-size:.9rem;
+
+  line-height:1.5;
+
 }
 
-.footer-links a:hover {
-  text-decoration: underline;
+.tag{
+
+  display:inline-block;
+
+  background:#e8f6fc;
+
+  color:#145675;
+
+  border-radius:99px;
+
+  padding:5px 9px;
+
+  font-size:.75rem;
+
+  font-weight:750;
+
+  margin:3px 3px 0 0;
+
 }
 
-.copyright {
-  font-size: 13px;
-  opacity: 0.8;
+.two{
+
+  display:grid;
+
+  grid-template-columns:1fr 1fr;
+
+  gap:16px;
+
 }
 
-/* Mobile-friendly layout */
-@media (max-width: 600px) {
+.panel{
 
-  header {
-    padding: 20px 12px;
-  }
+  background:white;
 
-  nav {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 12px;
-  }
+  border:1px solid var(--line);
 
-  nav a {
-    font-size: 14px;
-  }
+  border-radius:16px;
 
-  section {
-    padding: 35px 18px;
-  }
+  padding:19px;
 
-  section h2 {
-    font-size: 25px;
-  }
-
-  .coach-grid,
-  .location-grid,
-  .calendar-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .booking-form {
-    width: 100%;
-  }
-
-  .footer-links {
-    flex-direction: column;
-    gap: 14px;
-  }
-}
-.coach-card p {
-
-  margin-bottom: 12px;
-
-  line-height: 1.6;
-
-}.location-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-  gap: 25px;
-  margin: 30px auto;
-  max-width: 1100px;
 }
 
-.location-card {
-  background: white;
-  padding: 25px;
-  border-radius: 15px;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
-  text-align: center;
+label{
+
+  display:block;
+
+  font-weight:700;
+
+  font-size:.87rem;
+
+  margin:12px 0 6px;
+
 }
 
-.location-card h3 {
-  margin-bottom: 15px;
+input,select,textarea{
+
+  width:100%;
+
+  padding:11px 12px;
+
+  border:1px solid #cbdce5;
+
+  border-radius:10px;
+
+  background:white;
+
+  color:var(--ink);
+
+  font:inherit;
+
 }
 
-.location-card p {
-  margin: 10px 0;
-  line-height: 1.6;
-}#lesson-types .location-card h3 {
-  color: #0077cc !important;
+textarea{
+
+  min-height:90px;
+
+  resize:vertical;
+
 }
+
+.form-grid{
+
+  display:grid;
+
+  grid-template-columns:1fr 1fr;
+
+  gap:0 12px;
+
+}
+
+.notice{
+
+  background:#fff8e9;
+
+  border:1px solid #f2dfb8;
+
+  color:#76500d;
+
+  padding:11px 13px;
+
+  border-radius:11px;
+
+  font-size:.84rem;
+
+  line-height:1.45;
+
+  margin-top:12px;
+
+}
+
+.calendar-top{
+
+  display:flex;
+
+  align-items:center;
+
+  justify-content:space-between;
+
+  gap:12px;
+
+  flex-wrap:wrap;
+
+  margin-bottom:13px;
+
+}
+
+.month{font-weight:800;color:var(--navy)}
+
+.calendar{
+
+  display:grid;
+
+  grid-template-columns:repeat(7,1fr);
+
+  gap:6px;
+
+}
+
+.dow{
+
+  text-align:center;
+
+  color:var(--muted);
+
+  font-size:.75rem;
+
+  font-weight:800;
+
+  padding:7px 0;
+
+}
+
+.day{
+
+  min-height:86px;
+
+  background:#fff;
+
+  border:1px solid var(--line);
+
+  border-radius:10px;
+
+  padding:8px;
+
+  font-size:.85rem;
+
+}
+
+.day.off{background:#f0f4f6;color:#91a0a9}
+
+.day .date{font-weight:800}
+
+.slot{
+
+  display:block;
+
+  margin-top:5px;
+
+  border-radius:6px;
+
+  padding:4px 5px;
+
+  font-size:.7rem;
+
+  line-height:1.25;
+
+  background:#e7f5ec;
+
+  color:#17643b;
+
+}
+
+.slot.pending{background:#fff1d9;color:#875408}
+
+.slot.booked{background:#edf0f2;color:#667680;text-decoration:line-through}
+
+.slot.closed{background:#f1f3f5;color:#84919a}
+
+.admin{
+
+  border:2px dashed #a9c4d3;
+
+  background:#f4fafc;
+
+}
+
+.admin h3{margin-top:0;color:var(--navy)}
+
+.admin-list{display:grid;gap:9px}
+
+.request{
+
+  border:1px solid var(--line);
+
+  border-radius:11px;
+
+  padding:12px;
+
+  background:white;
+
+}
+
+.request-head{
+
+  display:flex;
+
+  justify-content:space-between;
+
+  gap:8px;
+
+  flex-wrap:wrap;
+
+}
+
+.status{font-size:.75rem;font-weight:800}
+
+.status.pending{color:var(--amber)}
+
+.status.approved{color:var(--green)}
+
+.status.declined{color:#9b3b3b}
+
+footer{
+
+  background:#0d2f48;
+
+  color:#d6eaf4;
+
+  padding:25px 20px;
+
+  text-align:center;
+
+  font-size:.85rem;
+
+}
+
+.hidden{display:none!important}
+
+.empty{
+
+  padding:18px;
+
+  border:1px dashed #c8d9e2;
+
+  border-radius:12px;
+
+  color:var(--muted);
+
+  text-align:center;
+
+}
+
+@media(max-width:700px){
+
+  .hero{grid-template-columns:1fr}
+
+  .hero-art{min-height:120px}
+
+  .two{grid-template-columns:1fr}
+
+  .form-grid{grid-template-columns:1fr}
+
+  .day{min-height:68px;padding:5px}
+
+  .slot{font-size:.62rem;padding:3px}
+
+  .calendar{gap:3px}
+
+}
+
 </style>
 
 </head>
@@ -403,826 +644,970 @@ footer {
 
 <header>
 
-  <h1>Miles Swim School</h1>
+  <div class="brand">
 
- <nav>
+    MILES’ SWIM SCHOOL
 
-  <a href="#home">Home</a>
+    <span>Find your coach · Make a splash</span>
 
-  <a href="#about">Coaches</a>
+  </div>
 
-  <a href="#lessons">Locations</a>
+  <nav>
 
-  <a href="#lesson-types">Lesson Options</a>
+    <a href="#coaches">Coaches</a>
 
-  <a href="#contact">Book a Lesson</a>
+    <a href="#locations">Locations</a>
 
-</nav>
+    <a href="#calendar">Calendar</a>
+
+    <a href="#request">Request a lesson</a>
+
+    <a href="#admin">Admin</a>
+
+  </nav>
 
 </header>
 
-<div class="hero" id="home">
+<main>
 
-  <h2>Welcome to Miles Swim School</h2>
+  <div class="hero">
 
-  <p>Building confidence, developing skills, and making swimming enjoyable.</p>
+    <div>
 
-  <a href="#lessons" class="button">Explore Lessons</a>
+      <div class="eyebrow">Summer swim lessons</div>
 
-</div>
+      <h1>Build confidence.<br>Enjoy the water.</h1>
 
+      <p>Find a swim coach, choose a BC pool location, and request a lesson time that works for your family.</p>
 
-
-<section id="about">
-
-  <h2>Meet Our Coaches</h2>
-
-  <p>Our instructors are dedicated to helping swimmers build confidence and develop their abilities.</p>
-
-  <div class="coach-grid">
-
-    <div class="coach-card">
-
-      <h3>Miles Ball</h3>
-
-      <p><strong>Position:</strong> Manager of BC Ponds</p>
-
-      <p><strong>Certifications:</strong> Ellis Lifeguard, CPR and First Aid; American Red Cross Lifeguard, CPR and First Aid</p>
-
-      <p><strong>Locations:</strong> Primarily BC Ponds, plus all BC pools</p>
-
-      <p><strong>About:</strong> Bio coming soon.</p>
+      <a class="btn secondary" href="#request">Request a lesson</a>
 
     </div>
 
-    <div class="coach-card">
-
-      <h3>Additional Coach</h3>
-
-      <p>Coach information coming soon.</p>
-
-    </div>
-
-<div class="coach-card">
-
-  <h3>Additional Coach</h3>
-
-  <p>Coach information coming soon.</p>
-
-</div>
-
-</div>
-
-</section>
-
-<section id="lessons">
-
-  <h2>Swimming Lessons</h2>
-
-  <p>Discover swimming instruction designed to help swimmers grow and improve.</p>
-
-<section id="lesson-types">
-
-  <h2>Our Lesson Options</h2>
-
-  <p>Choose the lesson format that works best for your swimmer.</p>
-
-  <div class="location-grid">
-
-    <div class="location-card">
-
-      <h3>Private Lessons</h3>
-
-      <p>One-on-one instruction focused on the swimmer's individual goals.</p>
-
-      <p><strong>Price:</strong> Coming soon</p>
-
-    </div>
-
-    <div class="location-card">
-
-      <h3>Beginner Lessons</h3>
-
-      <p>Build water confidence and learn foundational swimming skills.</p>
-
-      <p><strong>Price:</strong> Coming soon</p>
-
-    </div>
-
-    <div class="location-card">
-
-      <h3>Advanced Lessons</h3>
-
-      <p>Develop technique, improve strokes, and strengthen swimming skills.</p>
-
-      <p><strong>Price:</strong> Coming soon</p>
-
-    </div>
+    <div class="hero-art" aria-label="Swimming pool illustration">🏊</div>
 
   </div>
 
-</section>
+  <section id="coaches">
 
- 
+    <div class="section-head">
 
-<section id="contact">
+      <div>
 
-  <h2>Request a Swimming Lesson</h2>
+        <h2>Meet our coaches</h2>
 
-  <p>Parents and guardians can use the form below to request a lesson. All requests are subject to approval.</p>
+        <p class="sub">Get to know the instructors teaching this summer.</p>
 
-<form class="booking-form">
+      </div>
 
-    <label for="parent-name">Parent or Guardian Name</label>
+    </div>
 
-    <input type="text" id="parent-name" name="parent-name" placeholder="Enter your name" required>
+    <div class="cards" id="coachCards"></div>
 
-    <label for="email">Email Address</label>
+  </section>
 
-    <input type="email" id="email" name="email" placeholder="Enter your email" required>
+  <section id="locations">
 
-    <label for="lesson-type">Lesson Type</label>
+    <div class="section-head">
 
-    <select id="lesson-type" name="lesson-type" required>
+      <div>
 
-      <option value="">Choose a lesson</option>
+        <h2>Lesson locations</h2>
 
-      <option>Private Lessons</option>
+        <p class="sub">Lessons are primarily held at BC Ponds, with other BC pools available.</p>
 
-      <option>Group Lessons</option>
+      </div>
 
-      <option>Beginner Lessons</option>
+    </div>
 
-      <option>Advanced Lessons</option>
+    <div class="cards">
 
-    </select>
+      <div class="card">
 
-    <label for="location">Preferred Location</label>
+        <div class="avatar">🌊</div>
 
-    <select id="location" name="location" required>
+        <h3>BC Ponds</h3>
 
-      <option value="">Choose a location</option>
+        <p class="muted">Primary lesson location.</p>
 
-      <option>BC Ponds</option>
+      </div>
 
-      <option>Other BC Pool</option>
+      <div class="card">
 
-    </select>
+        <div class="avatar">🏊</div>
 
-    <label for="preferred-date">Preferred Date</label>
+        <h3>Other BC Pools</h3>
 
-    <input type="date" id="preferred-date" name="preferred-date" required>
+        <p class="muted">Additional BC pool locations. Ask about the best location when requesting a lesson.</p>
 
-    <label for="message">Additional Information</label>
+      </div>
 
-    <textarea id="message" name="message" rows="4" placeholder="Tell us anything else we should know"></textarea>
+    </div>
 
-    <button type="submit">Submit Lesson Request</button>
+  </section>
 
-    <p>Submitting this form does not confirm a booking.</p>
-<p id="booking-status" role="status" aria-live="polite"></p>
-  </form>
+  <section id="calendar">
 
-</section>
+    <div class="section-head">
+
+      <div>
+
+        <h2>Availability calendar</h2>
+
+        <p class="sub">Open times, pending requests, and approved lessons.</p>
+
+      </div>
+
+    </div>
+
+    <div class="panel">
+
+      <div class="calendar-top">
+
+        <button class="btn secondary small" id="prevMonth">← Previous</button>
+
+        <div class="month" id="monthLabel"></div>
+
+        <button class="btn secondary small" id="nextMonth">Next →</button>
+
+      </div>
+
+      <div class="calendar" id="calendarGrid"></div>
+
+      <p class="muted">A time is only confirmed after the administrator approves the request.</p>
+
+    </div>
+
+  </section>
+
+  <section id="request">
+
+    <div class="section-head">
+
+      <div>
+
+        <h2>Request a swim lesson</h2>
+
+        <p class="sub">Choose a coach, location, and preferred open time.</p>
+
+      </div>
+
+    </div>
+
+    <div class="panel">
+
+      <form id="bookingForm">
+
+        <div class="form-grid">
+
+          <div>
+
+            <label for="parentName">Parent / guardian name</label>
+
+            <input id="parentName" required placeholder="Your name">
+
+          </div>
+
+          <div>
+
+            <label for="contact">Parent / guardian email or phone</label>
+
+            <input id="contact" required placeholder="Contact information">
+
+          </div>
+
+          <div>
+
+            <label for="studentName">Swimmer first name</label>
+
+            <input id="studentName" required placeholder="Swimmer's first name">
+
+          </div>
+
+          <div>
+
+            <label for="coachSelect">Preferred coach</label>
+
+            <select id="coachSelect" required></select>
+
+          </div>
+
+          <div>
+
+            <label for="locationSelect">Location</label>
+
+            <select id="locationSelect">
+
+              <option>BC Ponds</option>
+
+              <option>Other BC pool (specify in notes)</option>
+
+            </select>
+
+          </div>
+
+          <div>
+
+            <label for="lessonDate">Preferred date</label>
+
+            <input id="lessonDate" type="date" required>
+
+          </div>
+
+          <div>
+
+            <label for="lessonTime">Preferred time</label>
+
+            <select id="lessonTime" required>
+
+              <option value="">Choose a date first</option>
+
+            </select>
+
+          </div>
+
+          <div>
+
+            <label for="lessonType">Lesson type</label>
+
+            <select id="lessonType">
+
+              <option>Individual lesson</option>
+
+              <option>Group lesson</option>
+
+            </select>
+
+          </div>
+
+        </div>
+
+        <label for="notes">Additional notes (optional)</label>
+
+        <textarea id="notes" placeholder="Any scheduling details or questions"></textarea>
+
+        <p class="notice">Demo preview: please do not enter real personal information. Requests are stored only in this browser in this prototype and are not sent to the swim school.</p>
+
+        <button class="btn" type="submit">Submit lesson request</button>
+
+        <p id="formMessage" class="muted" role="status"></p>
+
+      </form>
+
+    </div>
+
+  </section>
+
+  <section id="admin">
+
+    <div class="section-head">
+
+      <div>
+
+        <h2>Administrator dashboard</h2>
+
+        <p class="sub">Manage coach profiles, open days, lesson times, and requests.</p>
+
+      </div>
+
+    </div>
+
+    <div class="panel admin">
+
+      <h3>Manage your website</h3>
+
+      <p class="muted">This prototype's admin tools are open for demonstration. A live site needs a secure administrator login.</p>
+
+      <div class="two">
+
+        <div>
+
+          <h3>Coach profiles</h3>
+
+          <form id="coachForm">
+
+            <input type="hidden" id="coachId">
+
+            <label for="coachName">Coach name</label>
+
+            <input id="coachName" required placeholder="Coach name">
+
+            <label for="coachRole">Role / title</label>
+
+            <input id="coachRole" placeholder="Swim instructor">
+
+            <label for="coachCerts">Certifications</label>
+
+            <textarea id="coachCerts" placeholder="List certifications"></textarea>
+
+            <label for="coachBio">Biography</label>
+
+            <textarea id="coachBio" placeholder="Short coach biography"></textarea>
+
+            <label for="coachLocations">Teaching locations</label>
+
+            <input id="coachLocations" placeholder="BC Ponds, other BC pools">
+
+            <button class="btn small" type="submit">Save coach</button>
+
+            <button class="btn secondary small" type="button" id="clearCoach">Clear</button>
+
+          </form>
+
+          <div id="adminCoaches" class="admin-list" style="margin-top:12px"></div>
+
+        </div>
+
+        <div>
+
+          <h3>Set availability</h3>
+
+          <label for="openDate">Date to open or close</label>
+
+          <input id="openDate" type="date">
+
+          <label for="openTime">Lesson time</label>
+
+          <input id="openTime" type="time" value="10:00">
+
+          <label for="availabilityCoach">Coach</label>
+
+          <select id="availabilityCoach"></select>
+
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">
+
+            <button class="btn small" id="addSlot" type="button">Add open time</button>
+
+            <button class="btn secondary small" id="closeDay" type="button">Close selected day</button>
+
+          </div>
+
+          <h3 style="margin-top:24px">Lesson requests</h3>
+
+          <div id="requestsList" class="admin-list">
+
+            <div class="empty">No requests yet.</div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+</main>
 
 <footer>
 
-  <p>© 2026 Miles Swim School. All rights reserved.</p>
+  Miles’ Swim School · Summer swim lessons
+
+  <br>
+
+  <span style="opacity:.75">A welcoming place to learn, practice, and grow in the water.</span>
 
 </footer>
-
-
-<section id="admin">
-
-
-<div id="admin-login">
-
-  <h3>Administrator Login</h3>
-
-  <form id="admin-login-form">
-
-    <label for="admin-email">Email Address</label>
-
-    <input type="email" id="admin-email" required>
-
-    <label for="admin-password">Password</label>
-
-    <input type="password" id="admin-password" required>
-
-    <button type="submit">Log In</button>
-
-  </form>
-
-  <p id="admin-login-status" role="status"></p>
-
-</div>
-<div id="admin-dashboard" hidden>
-  <h2>Admin Dashboard</h2>
-
- <p>Manage your swim school from one place.</p>
-
-<div class="location-grid">
-
-<div class="location-card">
-
-  <h3>Lesson Requests</h3>
-
-  <p>Review parent lesson requests.</p>
-
-  <p><strong>Pending:</strong>
-
-    <span id="pending-request-count">0</span>
-
-  </p>
-
-  <button type="button" id="view-requests-button">
-
-    View Requests
-
-  </button>
-
-</div>
-
-    <div class="location-card">
-
-      <h3>Manage Coaches</h3>
-
-      <p>Add coaches, update profiles, and manage certifications.</p>
-
-      <button type="button">Manage Coaches</button>
-
-    </div>
-
-    <div class="location-card">
-
-      <h3>Availability</h3>
-
-      <p>Manage available days and lesson times.</p>
-
-      <button type="button">Manage Schedule</button>
-
-    </div>
-
-    <div class="location-card">
-
-      <h3>Locations</h3>
-
-      <p>Manage the pools where lessons are offered.</p>
-
-      <button type="button">Manage Locations</button>
-
-    </div>
-
-</div>
-
-<div id="lesson-requests-panel" hidden>
-
-  <h3>Parent Lesson Requests</h3>
-
-  <button type="button" id="close-requests-button">
-
-    Close Requests
-
-  </button>
-
-  <div id="lesson-requests-list">
-
-    <p>Lesson requests will appear here.</p>
-
-  </div>
-
-</div>
-<div class="calendar-section">
-
-  <h3>Lesson Availability</h3>
-
-  <p>Check the schedule for available swimming lessons.</p>
-
-  <div class="calendar-legend">
-
-    <span class="available-label">Available</span>
-
-    <span class="pending-label">Pending</span>
-
-    <span class="booked-label">Booked</span>
-
-  </div>
-
-  <div class="calendar-grid">
-
-    <div class="calendar-day">
-
-      <h4>Monday</h4>
-
-      <p class="available-slot">10:00 AM – Available</p>
-
-      <p class="available-slot">2:00 PM – Available</p>
-
-    </div>
-
-    <div class="calendar-day">
-
-      <h4>Tuesday</h4>
-
-      <p class="pending-slot">11:00 AM – Pending</p>
-
-      <p class="available-slot">3:00 PM – Available</p>
-
-    </div>
-
-    <div class="calendar-day">
-
-      <h4>Wednesday</h4>
-
-      <p class="booked-slot">10:00 AM – Booked</p>
-
-      <p class="available-slot">1:00 PM – Available</p>
-
-    </div>
-
-    <div class="calendar-day">
-
-      <h4>Thursday</h4>
-
-      <p class="available-slot">11:00 AM – Available</p>
-
-      <p class="available-slot">3:00 PM – Available</p>
-
-    </div>
-
-    <div class="calendar-day">
-
-      <h4>Friday</h4>
-
-      <p class="available-slot">10:00 AM – Available</p>
-
-      <p class="booked-slot">2:00 PM – Booked</p>
-
-    </div>
-
-  </div>
-
-</div>
-
-</div>
-
-</section>
-
-
-<footer class="site-footer">
-
-  <h2>Miles Swim School</h2>
-
-  <p>Building swimming skills, confidence, and safety.</p>
-
-  <div class="footer-links">
-
-    <a href="#home">Home</a>
-
-    <a href="#about">Coaches</a>
-
-    <a href="#lessons">Locations</a>
-
-    <a href="#lesson-types">Lessons</a>
-
-    <a href="#contact">Request a Lesson</a>
-
-  </div>
-
-  <p class="copyright">
-
-    &copy; 2026 Miles Swim School. All rights reserved.
-
-  </p>
-
-</footer>
-<!-- Supabase connection -->
-
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <script>
 
-  const SUPABASE_URL = "https://lrnzcpyjkvtidwgikkzw.supabase.co";
+const KEY='milesSwimSchoolDemoV1';
 
-  // Keep your existing sb_publishable_ key here.
+const initial={
 
-  const SUPABASE_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImxybnpjcHlqa3Z0aWR3Z2lra3p3Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU5NzUxNjEsImV4cCI6MjExMTU1MTE2MX0.o5YP8jY4mG_cEresk5ZhqR56VO0OPWijdhD55jSqjrQ";
+  coaches:[
 
-  const supabaseClient = window.supabase.createClient(
+    {
 
-    SUPABASE_URL,
+      id:'miles',
 
-    SUPABASE_KEY
+      name:'Miles Ball',
 
-  );
+      role:'Manager of BC Ponds · Swim Instructor',
 
-  console.log("Supabase connection initialized.");
+      certs:'Ellis Lifeguard, CPR and First Aid certifications; American Red Cross Lifeguard, CPR and First Aid certifications',
 
-  const bookingForm = document.querySelector(".booking-form");
+      bio:'Biography coming soon.',
 
-  if (bookingForm) {
-
-    const lessonSelect = document.getElementById("lesson-type");
-
-    const locationSelect = document.getElementById("location");
-
-    const statusMessage = document.createElement("p");
-
-    statusMessage.id = "booking-status";
-
-    statusMessage.setAttribute("role", "status");
-
-    statusMessage.setAttribute("aria-live", "polite");
-
-    bookingForm.appendChild(statusMessage);
-
-    let dropdownsLoaded = false;
-
-    async function loadBookingOptions() {
-
-      statusMessage.textContent = "Loading lesson options...";
-
-      const [lessonsResult, locationsResult] = await Promise.all([
-
-        supabaseClient
-
-          .from("lesson_types")
-
-          .select("id, name")
-
-          .eq("active", true)
-
-          .order("name"),
-
-        supabaseClient
-
-          .from("locations")
-
-          .select("id, name")
-
-          .eq("active", true)
-
-          .order("name")
-
-      ]);
-
-      if (lessonsResult.error || locationsResult.error) {
-  const loadError = lessonsResult.error || locationsResult.error;
-
-  statusMessage.textContent =
-    "Booking options error: " + loadError.message;
-
-  console.error(loadError);
-  return;
-}
-
-      lessonSelect.replaceChildren(new Option("Choose a lesson", ""));
-
-      locationSelect.replaceChildren(new Option("Choose a location", ""));
-
-      lessonsResult.data.forEach((lesson) => {
-
-        lessonSelect.add(new Option(lesson.name, lesson.id));
-
-      });
-
-      locationsResult.data.forEach((location) => {
-
-        locationSelect.add(new Option(location.name, location.id));
-
-      });
-
-      dropdownsLoaded = true;
-
-      statusMessage.textContent = "";
+      locations:'Primarily BC Ponds; all BC pools'
 
     }
 
-    loadBookingOptions();
+  ],
 
-    bookingForm.addEventListener("submit", async (event) => {
+  slots:[],
 
-      event.preventDefault();
+  closed:[],
 
-      if (!dropdownsLoaded) {
+  requests:[]
 
-        statusMessage.textContent =
+};
 
-          "Please wait for the booking options to finish loading.";
+let data;
 
-        return;
+try{
 
-      }
+  data=JSON.parse(localStorage.getItem(KEY))||initial;
 
-      const submitButton = bookingForm.querySelector(
+}catch(e){
 
-        'button[type="submit"]'
+  data=initial;
+
+}
+
+let viewDate=new Date();
+
+viewDate.setDate(1);
+
+function save(){
+
+  localStorage.setItem(KEY,JSON.stringify(data));
+
+  render();
+
+}
+
+function esc(s=''){
+
+  return String(s).replace(/[&<>"']/g,c=>({
+
+    '&':'&amp;',
+
+    '<':'&lt;',
+
+    '>':'&gt;',
+
+    '"':'&quot;',
+
+    "'":'&#39;'
+
+  })[c]);
+
+}
+
+function dateKey(d){
+
+  return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+
+}
+
+function coachOptions(){
+
+  return data.coaches.map(c=>
+
+    `<option value="${esc(c.id)}">${esc(c.name)}</option>`
+
+  ).join('');
+
+}
+
+function renderCoaches(){
+
+  document.getElementById('coachCards').innerHTML=
+
+    data.coaches.map(c=>
+
+      `<article class="card">
+
+        <div class="coach-top">
+
+          <div class="avatar">👤</div>
+
+          <div>
+
+            <h3>${esc(c.name)}</h3>
+
+            <div class="muted">${esc(c.role||'Swim coach')}</div>
+
+          </div>
+
+        </div>
+
+        <p class="muted">${esc(c.bio||'Biography coming soon.')}</p>
+
+        <p class="muted"><b>Certifications:</b> ${esc(c.certs||'To be added')}</p>
+
+        <p class="muted"><b>Locations:</b> ${esc(c.locations||'To be added')}</p>
+
+      </article>`
+
+    ).join('');
+
+  document.getElementById('coachSelect').innerHTML=
+
+    '<option value="">Choose a coach</option>'+coachOptions();
+
+  document.getElementById('availabilityCoach').innerHTML=
+
+    coachOptions();
+
+  document.getElementById('adminCoaches').innerHTML=
+
+    data.coaches.map(c=>
+
+      `<div class="request">
+
+        <b>${esc(c.name)}</b>
+
+        <div class="muted">${esc(c.role)}</div>
+
+        <button class="btn secondary small" onclick="editCoach('${esc(c.id)}')">Edit</button>
+
+        <button class="btn secondary small" onclick="deleteCoach('${esc(c.id)}')">Remove</button>
+
+      </div>`
+
+    ).join('');
+
+}
+
+function renderCalendar(){
+
+  const y=viewDate.getFullYear();
+
+  const m=viewDate.getMonth();
+
+  document.getElementById('monthLabel').textContent=
+
+    viewDate.toLocaleDateString(undefined,{
+
+      month:'long',
+
+      year:'numeric'
+
+    });
+
+  const grid=document.getElementById('calendarGrid');
+
+  grid.innerHTML=['Sun','Mon','Tue','Wed','Thu','Fri','Sat']
+
+    .map(x=>`<div class="dow">${x}</div>`).join('');
+
+  const offset=new Date(y,m,1).getDay();
+
+  const days=new Date(y,m+1,0).getDate();
+
+  for(let i=0;i<offset;i++){
+
+    grid.insertAdjacentHTML('beforeend','<div></div>');
+
+  }
+
+  for(let day=1;day<=days;day++){
+
+    const d=new Date(y,m,day);
+
+    const key=dateKey(d);
+
+    const isClosed=data.closed.includes(key);
+
+    let items=data.slots.filter(s=>s.date===key).map(s=>{
+
+      let req=data.requests.find(r=>
+
+        r.slotId===s.id&&r.status!=='declined'
 
       );
 
-      submitButton.disabled = true;
+      let cls=req?
 
-      statusMessage.textContent = "Submitting your lesson request...";
+        (req.status==='approved'?'booked':'pending'):
 
-      const request = {
+        'slot';
 
-        parent_name: document.getElementById("parent-name").value.trim(),
+      let label=req?
 
-        parent_email: document.getElementById("email").value.trim(),
+        (req.status==='approved'?'Booked':'Pending'):
 
-        lesson_type_id: lessonSelect.value,
+        'Open';
 
-        location_id: locationSelect.value,
+      return `<span class="slot ${cls}">${esc(s.time)} · ${label}</span>`;
 
-        preferred_date: document.getElementById("preferred-date").value,
+    }).join('');
 
-        message: document.getElementById("message").value.trim()
+    grid.insertAdjacentHTML('beforeend',
 
-      };
+      `<div class="day ${isClosed?'off':''}">
 
-      const { error } = await supabaseClient
+        <div class="date">${day}</div>
 
-        .from("lesson_requests")
+        ${isClosed?'<span class="slot closed">Closed</span>':items}
 
-        .insert(request);
+      </div>`
 
-      submitButton.disabled = false;
-
-      if (error) {
-
-        console.error("Booking error:", error);
-
-        statusMessage.textContent =
-
-          "Sorry, your request could not be submitted. Please try again.";
-
-        return;
-
-      }
-
-      statusMessage.textContent =
-
-        "Your lesson request was submitted successfully! It is pending approval.";
-
-      bookingForm.reset();
-
-    });
+    );
 
   }
-  // ADMIN LOGIN
-  const adminLoginForm = document.getElementById("admin-login-form");
-  const adminLoginBox = document.getElementById("admin-login");
-  const adminDashboard = document.getElementById("admin-dashboard");
-  const adminLoginStatus = document.getElementById("admin-login-status");
 
-  async function verifyAdmin() {
-    const { data, error } = await supabaseClient.rpc("is_admin");
-
-    if (error || data !== true) {
-      await supabaseClient.auth.signOut();
-      adminLoginStatus.textContent = "This account is not authorized as an administrator.";
-      return false;
-    }
-
-    adminLoginBox.hidden = true;
-  adminDashboard.hidden = false;
-await loadPendingRequestCount();
-return true;
-  }
-
-  if (adminLoginForm) {
-    adminLoginForm.addEventListener("submit", async (event) => {
-      event.preventDefault();
-
-      adminLoginStatus.textContent = "Logging in...";
-
-      const email = document.getElementById("admin-email").value.trim();
-      const password = document.getElementById("admin-password").value;
-
-      const { error } = await supabaseClient.auth.signInWithPassword({
-        email,
-        password
-      });
-
-      if (error) {
-        adminLoginStatus.textContent = "Login failed. Check your email and password.";
-        return;
-      }
-
-      const authorized = await verifyAdmin();
-
-      if (authorized) {
-        adminLoginStatus.textContent = "";
-      }
-    });
-
-    const logoutButton = document.createElement("button");
-    logoutButton.type = "button";
-    logoutButton.textContent = "Log Out";
-    logoutButton.addEventListener("click", async () => {
-      await supabaseClient.auth.signOut();
-      adminDashboard.hidden = true;
-      adminLoginBox.hidden = false;
-      adminLoginForm.reset();
-      adminLoginStatus.textContent = "You have been logged out.";
-    });
-
-    adminDashboard.prepend(logoutButton);
-
-    supabaseClient.auth.getSession().then(async ({ data }) => {
-      if (data.session) {
-        await verifyAdmin();
-      }
-    });
 }
 
-// LESSON REQUEST MANAGEMENT
+function renderRequests(){
 
-  async function loadPendingRequestCount() {
-    const { count, error } = await supabaseClient
-      .from("lesson_requests")
-      .select("id", { count: "exact", head: true })
-      .eq("status", "pending");
+  const el=document.getElementById('requestsList');
 
-    const countDisplay = document.getElementById("pending-request-count");
+  if(!data.requests.length){
 
-    if (!error && countDisplay) {
-      countDisplay.textContent = count ?? 0;
-    }
-  }
-
-  async function loadLessonRequests() {
-
-  const requestsList =
-    document.getElementById("lesson-requests-list");
-
-  requestsList.textContent = "Loading requests...";
-
-  const { data: requests, error } = await supabaseClient
-    .from("lesson_requests")
-    .select("*")
-    .order("created_at", { ascending: false });
-
-  if (error) {
-    requestsList.textContent = error.message;
-    return;
-  }
-
-  const { data: lessons } = await supabaseClient
-    .from("lesson_types")
-    .select("id, name");
-
-  const { data: locations } = await supabaseClient
-    .from("locations")
-    .select("id, name");
-
-  const lessonNames = Object.fromEntries(
-    (lessons || []).map(item => [item.id, item.name])
-  );
-
-  const locationNames = Object.fromEntries(
-    (locations || []).map(item => [item.id, item.name])
-  );
-
-  requestsList.replaceChildren();
-
-  if (!requests || requests.length === 0) {
-
-    requestsList.textContent =
-      "There are no lesson requests yet.";
+    el.innerHTML='<div class="empty">No requests yet.</div>';
 
     return;
+
   }
 
-  requests.forEach(request => {
+  el.innerHTML=data.requests.map(r=>
 
-    const card = document.createElement("div");
-    card.className = "location-card";
+    `<div class="request">
 
-    const heading = document.createElement("h3");
-    heading.textContent = request.parent_name;
+      <div class="request-head">
 
-    card.appendChild(heading);
+        <b>${esc(r.student)} · ${esc(r.date)} at ${esc(r.time)}</b>
 
-    const details = [
-      "Email: " + request.parent_email,
-      "Lesson: " +
-        (lessonNames[request.lesson_type_id] || "Unknown"),
-      "Location: " +
-        (locationNames[request.location_id] || "Unknown"),
-      "Preferred Date: " + request.preferred_date,
-      "Status: " + request.status,
-      "Additional Information: " +
-        (request.message || "None")
-    ];
+        <span class="status ${r.status}">${r.status.toUpperCase()}</span>
 
-    details.forEach(detail => {
+      </div>
 
-      const paragraph = document.createElement("p");
-      paragraph.textContent = detail;
+      <div class="muted">
 
-      card.appendChild(paragraph);
+        Parent/guardian: ${esc(r.parent)} · ${esc(r.contact)}
 
-    });
+        <br>
 
-    if (request.status === "pending") {
+        Coach: ${esc(data.coaches.find(c=>c.id===r.coachId)?.name||'Coach removed')}
 
-      const approveButton =
-        document.createElement("button");
+        · ${esc(r.location)} · ${esc(r.type)}
 
-      approveButton.type = "button";
-      approveButton.textContent = "Approve";
+      </div>
 
-      approveButton.addEventListener("click", async () => {
+      ${r.notes?`<p class="muted">${esc(r.notes)}</p>`:''}
 
-        await updateRequestStatus(
-          request.id, "approved"
-        );
+      ${r.status==='pending'?
 
-      });
+        `<button class="btn small" onclick="approve('${r.id}')">Approve</button>
 
-      const rejectButton =
-        document.createElement("button");
+         <button class="btn secondary small" onclick="decline('${r.id}')">Decline</button>`:''}
 
-      rejectButton.type = "button";
-      rejectButton.textContent = "Reject";
+    </div>`
 
-      rejectButton.addEventListener("click", async () => {
+  ).join('');
 
-        await updateRequestStatus(
-          request.id, "rejected"
-        );
+}
 
-      });
+function render(){
 
-      card.appendChild(approveButton);
-      card.appendChild(rejectButton);
+  renderCoaches();
 
-    }
+  renderCalendar();
 
-    requestsList.appendChild(card);
+  renderRequests();
+
+  refreshTimes();
+
+}
+
+function refreshTimes(){
+
+  const date=document.getElementById('lessonDate').value;
+
+  const sel=document.getElementById('lessonTime');
+
+  const open=data.slots.filter(s=>
+
+    s.date===date&&
+
+    !data.closed.includes(date)&&
+
+    !data.requests.some(r=>
+
+      r.slotId===s.id&&r.status!=='declined'
+
+    )
+
+  );
+
+  sel.innerHTML='<option value="">Choose an open time</option>'+
+
+    open.map(s=>
+
+      `<option value="${esc(s.id)}">${esc(s.time)} — ${esc(data.coaches.find(c=>c.id===s.coachId)?.name||'Coach')}</option>`
+
+    ).join('');
+
+}
+
+function editCoach(id){
+
+  let c=data.coaches.find(x=>x.id===id);
+
+  if(!c)return;
+
+  coachId.value=c.id;
+
+  coachName.value=c.name;
+
+  coachRole.value=c.role;
+
+  coachCerts.value=c.certs;
+
+  coachBio.value=c.bio;
+
+  coachLocations.value=c.locations;
+
+  document.getElementById('coachName').focus();
+
+}
+
+function deleteCoach(id){
+
+  if(!confirm('Remove this coach from the demo website?'))return;
+
+  data.coaches=data.coaches.filter(c=>c.id!==id);
+
+  save();
+
+}
+
+function approve(id){
+
+  let r=data.requests.find(x=>x.id===id);
+
+  if(!r)return;
+
+  r.status='approved';
+
+  save();
+
+}
+
+function decline(id){
+
+  let r=data.requests.find(x=>x.id===id);
+
+  if(!r)return;
+
+  r.status='declined';
+
+  save();
+
+}
+
+document.getElementById('coachForm').addEventListener('submit',e=>{
+
+  e.preventDefault();
+
+  let id=coachId.value||'c'+Date.now();
+
+  let c={
+
+    id,
+
+    name:coachName.value.trim(),
+
+    role:coachRole.value.trim(),
+
+    certs:coachCerts.value.trim(),
+
+    bio:coachBio.value.trim(),
+
+    locations:coachLocations.value.trim()
+
+  };
+
+  let i=data.coaches.findIndex(x=>x.id===id);
+
+  if(i>=0)data.coaches[i]=c;
+
+  else data.coaches.push(c);
+
+  e.target.reset();
+
+  coachId.value='';
+
+  save();
+
+});
+
+document.getElementById('clearCoach').onclick=()=>{
+
+  coachForm.reset();
+
+  coachId.value='';
+
+};
+
+document.getElementById('addSlot').onclick=()=>{
+
+  let date=openDate.value;
+
+  let time=openTime.value;
+
+  let coachId=availabilityCoach.value;
+
+  if(!date||!time||!coachId){
+
+    alert('Choose a date, time, and coach.');
+
+    return;
+
+  }
+
+  if(data.closed.includes(date)){
+
+    data.closed=data.closed.filter(x=>x!==date);
+
+  }
+
+  if(data.slots.some(s=>
+
+    s.date===date&&s.time===time&&s.coachId===coachId
+
+  )){
+
+    alert('That coach already has this time open.');
+
+    return;
+
+  }
+
+  data.slots.push({
+
+    id:'s'+Date.now(),
+
+    date,
+
+    time,
+
+    coachId
 
   });
 
-  await loadPendingRequestCount();
+  save();
 
-}
+};
 
+document.getElementById('closeDay').onclick=()=>{
 
-// OPEN REQUESTS PANEL
+  let date=openDate.value;
 
-document.getElementById("view-requests-button")
-.addEventListener("click", async () => {
+  if(!date){
 
-  const panel =
-    document.getElementById("lesson-requests-panel");
+    alert('Choose a date first.');
 
-  panel.hidden = false;
-
-  await loadLessonRequests();
-
-  panel.scrollIntoView({ behavior: "smooth" });
-
-});
-
-
-// CLOSE REQUESTS PANEL
-
-document.getElementById("close-requests-button")
-.addEventListener("click", () => {
-
-  document.getElementById("lesson-requests-panel")
-    .hidden = true;
-
-});
-// UPDATE REQUEST STATUS
-
-async function updateRequestStatus(id, newStatus) {
-
-  try {
-
-    const { error } = await supabaseClient
-      .from("lesson_requests")
-      .update({ status: newStatus })
-      .eq("id", id);
-
-    if (error) throw error;
-
-    await loadLessonRequests();
-    await loadPendingRequestCount();
-
-  } catch (error) {
-
-    alert("Error updating request: " + error.message);
+    return;
 
   }
 
-}
+  if(data.requests.some(r=>
 
+    r.date===date&&r.status==='approved'
 
-// START WEBSITE
+  )){
+
+    alert('This day has an approved lesson. Contact the family before closing it.');
+
+    return;
+
+  }
+
+  if(!data.closed.includes(date))data.closed.push(date);
+
+  data.slots=data.slots.filter(s=>s.date!==date);
+
+  save();
+
+};
+
+document.getElementById('lessonDate')
+
+  .addEventListener('change',refreshTimes);
+
+document.getElementById('bookingForm').addEventListener('submit',e=>{
+
+  e.preventDefault();
+
+  let slotId=lessonTime.value;
+
+  let slot=data.slots.find(s=>s.id===slotId);
+
+  if(!slot){
+
+    formMessage.textContent='Please choose an available time.';
+
+    return;
+
+  }
+
+  if(data.requests.some(r=>
+
+    r.slotId===slotId&&r.status!=='declined'
+
+  )){
+
+    formMessage.textContent='That time is no longer available.';
+
+    refreshTimes();
+
+    return;
+
+  }
+
+  data.requests.push({
+
+    id:'r'+Date.now(),
+
+    slotId,
+
+    parent:parentName.value,
+
+    contact:contact.value,
+
+    student:studentName.value,
+
+    coachId:coachSelect.value,
+
+    location:locationSelect.value,
+
+    date:slot.date,
+
+    time:slot.time,
+
+    type:lessonType.value,
+
+    notes:notes.value,
+
+    status:'pending'
+
+  });
+
+  e.target.reset();
+
+  formMessage.textContent=
+
+    'Demo request added as pending. The administrator can approve or decline it in the dashboard.';
+
+  save();
+
+});
+
+document.getElementById('prevMonth').onclick=()=>{
+
+  viewDate.setMonth(viewDate.getMonth()-1);
+
+  renderCalendar();
+
+};
+
+document.getElementById('nextMonth').onclick=()=>{
+
+  viewDate.setMonth(viewDate.getMonth()+1);
+
+  renderCalendar();
+
+};
+
+render();
 
 </script>
 
 </body>
-</html>
+
+</html></html>
