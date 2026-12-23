@@ -662,7 +662,7 @@ footer{
 
     <a href="#request">Request a lesson</a>
 
-    <a href="#admin">Admin</a>
+    <a href="#admin" id="adminToggle">Admin Login</a>
 
   </nav>
 
@@ -898,7 +898,7 @@ footer{
 
   </section>
 
-  <section id="admin">
+<section id="admin" class="hidden"
 
     <div class="section-head">
 
@@ -1604,10 +1604,26 @@ document.getElementById('nextMonth').onclick=()=>{
 
 };
 
+document.getElementById('adminToggle').onclick = function(e){
+
+  e.preventDefault();
+
+  const admin = document.getElementById('admin');
+
+  admin.classList.toggle('hidden');
+
+  if(!admin.classList.contains('hidden')){
+
+    admin.scrollIntoView({behavior:'smooth'});
+
+  }
+
+};
+
 render();
 
 </script>
 
 </body>
 
-</html></html>
+</html>
