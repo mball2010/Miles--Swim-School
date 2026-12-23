@@ -1286,7 +1286,38 @@ function renderCalendar(){
 
 }
 
-function renderRequests(){
+async function renderRequests(){
+
+  const list = document.getElementById("requestsList");
+
+  list.textContent = "Loading requests...";
+
+  const { data, error } = await supabaseClient
+    .from("lesson_requests")
+    .select("*")
+    .order("created_at", { ascending: false });
+
+  if(error){
+    list.textContent = error.message;
+    return;
+  }
+
+  if(!data.length){
+    list.textContent = "No requests found.";
+    return;
+  }
+
+  list.innerHTML = data.map(r => `
+    <div class="request">
+      <h3>${esc(r.parent_name)}</h3>
+      <p>Email: ${esc(r.parent_email)}</p>
+      <p>Date: ${esc(r.preferred_date)}</p>
+      <p>Message: ${esc(r.message || "")}</p>
+      <p>Status: ${esc(r.status)}</p>
+    </div>
+  `).join("");
+
+}
 
   const el=document.getElementById('requestsList');
 
