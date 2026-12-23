@@ -897,7 +897,35 @@ footer{
     </div>
 
   </section>
+<section id="adminLogin" class="hidden">
 
+  <div class="panel">
+
+    <h2>Administrator Login</h2>
+
+    <form id="adminLoginForm">
+
+      <label for="adminEmail">Email</label>
+
+      <input id="adminEmail" type="email" required>
+
+      <label for="adminPassword">Password</label>
+
+      <input id="adminPassword" type="password" required>
+
+      <button class="btn" type="submit">
+
+        Sign In
+
+      </button>
+
+      <p id="adminStatus" role="status"></p>
+
+    </form>
+
+  </div>
+
+</section>
 <section id="admin" class="hidden"
 
     <div class="section-head">
@@ -915,7 +943,11 @@ footer{
     <div class="panel admin">
 
       <h3>Manage your website</h3>
+<button class="btn secondary" id="adminLogout">
 
+  Log Out
+
+</button>
       <p class="muted">This prototype's admin tools are open for demonstration. A live site needs a secure administrator login.</p>
 
       <div class="two">
@@ -1009,7 +1041,19 @@ footer{
   <span style="opacity:.75">A welcoming place to learn, practice, and grow in the water.</span>
 
 </footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
+<script>
+
+const supabaseClient = window.supabase.createClient(
+
+  "https://lrnzcpyjkvtidwgikkzw.supabase.co",
+
+  "sb_publishable_Cf3fsrGDg1TCBv9q057Dog_zYQKi_F3"
+
+);
+
+</script>
 <script>
 
 const KEY='milesSwimSchoolDemoV1';
@@ -1621,7 +1665,84 @@ document.getElementById('adminToggle').onclick = function(e){
 };
 
 render();
+const adminSection = document.getElementById("admin");
+const loginSection = document.getElementById("adminLogin");
+const loginForm = document.getElementById("adminLoginForm");
+const adminStatus = document.getElementById("adminStatus");
+const adminToggle = document.getElementById("adminToggle");
+const logoutButton = document.getElementById("adminLogout");
 
+adminSection.classList.add("hidden");
+loginSection.classList.add("hidden");
+
+adminToggle.onclick = function(e) {
+  e.preventDefault();
+
+  adminSection.classList.add("hidden");
+  loginSection.classList.remove("hidden");
+
+  loginSection.scrollIntoView({
+    behavior: "smooth"
+  });
+};
+
+loginForm.addEventListener("submit", async function(e) {
+  e.preventDefault();
+
+  adminStatus.textContent = "Signing in...";
+
+  const email = document.getElementById("adminEmail").value;
+  const password = document.getElementById("adminPassword").value;
+
+  const { error } = await supabaseClient.auth.signInWithPassword({
+    email,
+    password
+  });
+
+  if (error) {
+    adminStatus.textContent = error.message;
+    return;
+  }
+
+  const { data: isAdmin, error: adminError } =
+    await supabaseClient.rpc("is_admin");
+
+  if (adminError || isAdmin !== true) {
+    await supabaseClient.auth.signOut();
+
+    adminStatus.textContent =
+      "This account is not authorized as an administrator.";
+
+    return;
+  }
+
+  loginSection.classList.add("hidden");
+  adminSection.classList.remove("hidden");
+
+  loginForm.reset();
+  adminStatus.textContent = "";
+
+  adminSection.scrollIntoView({
+    behavior: "smooth"
+  });
+});
+
+logoutButton.onclick = async function() {
+  const { error } = await supabaseClient.auth.signOut();
+
+  if (error) {
+    alert(error.message);
+    return;
+  }
+
+  adminSection.classList.add("hidden");
+  loginSection.classList.add("hidden");
+
+  window.scrollTo({
+    top: 0,
+    behavior: "smooth"
+  });
+};
 </script>
 
 </body>
