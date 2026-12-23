@@ -1663,7 +1663,68 @@ document.getElementById('adminToggle').onclick = function(e){
   }
 
 };
+renderRequests = async function() {
+  const list = document.getElementById("requestsList");
 
+  const { data: sessionData } =
+    await supabaseClient.auth.getSession();
+
+  if (!sessionData.session) {
+    list.textContent = "Please log in.";
+    return;
+  }
+
+  list.textContent = "Loading requests...";
+
+  const { data: requests, error } = await supabaseClient
+    .from("lesson_requests")
+    .select("*")
+    .order("created_at", { ascending: false });
+
+  if (error) {
+    list.textContent = error.message;
+    return;
+  }
+
+  if (!requests.length) {
+    list.textContent = "No requests found.";
+    return;
+  }
+
+  list.innerHTML = requests.map(r => `
+    <div class="request">
+      <h3>${esc(r.parent_name)}</h3>
+      <p>Email: ${esc(r.parent_email)}</p>
+      <p>Date: ${esc(r.preferred_date)}</p>
+      <p>Message: ${esc(r.message || "")}</p>
+      <p>Status: ${esc(r.status)}</p>
+      ${r.status === "pending" ? `
+        <button class="btn small"
+          onclick="updateRequest('${r.id}', 'approved')">
+          Approve
+        </button>
+        <button class="btn secondary small"
+          onclick="updateRequest('${r.id}', 'declined')">
+          Decline
+        </button>
+      ` : ""}
+    </div>
+  `).join("");
+};
+
+async function updateRequest(id, status) {
+  const { error } = await supabaseClient
+    .from("lesson_requests")
+    .update({ status })
+    .eq("id", id);
+
+  if (error) {
+    alert(error.message);
+    return;
+  }
+
+  await renderRequests();
+}
 render();
 const adminSection = document.getElementById("admin");
 const loginSection = document.getElementById("adminLogin");
@@ -1718,7 +1779,7 @@ loginForm.addEventListener("submit", async function(e) {
 
   loginSection.classList.add("hidden");
   adminSection.classList.remove("hidden");
-
+await renderRequests();
   loginForm.reset();
   adminStatus.textContent = "";
 
