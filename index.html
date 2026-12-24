@@ -1398,35 +1398,56 @@ function render(){
 
 }
 
-function refreshTimes(){
+
+async function refreshTimes(){
 
   const date=document.getElementById('lessonDate').value;
-
   const sel=document.getElementById('lessonTime');
 
-  const open=data.slots.filter(s=>
+  sel.innerHTML='<option value="">Choose an open time</option>';
 
-    s.date===date&&
+  if(!date) return;
 
-    !data.closed.includes(date)&&
+  const {data:slots,error}=await supabaseClient
+    .from('availability')
+    .select('id,start_time,end_time,coach_id')
+    .eq('lesson_date',date)
+    .eq('status','available')
+    .order('start_time');
 
-    !data.requests.some(r=>
+  if(error){
+    sel.innerHTML='<option value="">Unable to load times</option>';
+    return;
+  }
 
-      r.slotId===s.id&&r.status!=='declined'
+  const {data:coaches}=await supabaseClient
+    .from('coaches')
+    .select('id,name');
 
-    )
+  function formatTime(time){
+    const [hours,minutes]=time.split(':').map(Number);
+    const period=hours>=12?'PM':'AM';
+    return `${hours%12||12}:${String(minutes).padStart(2,'0')} ${period}`;
+  }
 
-  );
+  sel.innerHTML='<option value="">Choose an open time</option>';
 
-  sel.innerHTML='<option value="">Choose an open time</option>'+
+  (slots||[]).forEach(s=>{
 
-    open.map(s=>
+    const coach=(coaches||[]).find(c=>c.id===s.coach_id);
 
-      `<option value="${esc(s.id)}">${esc(s.time)} — ${esc(data.coaches.find(c=>c.id===s.coachId)?.name||'Coach')}</option>`
+    const option=document.createElement('option');
 
-    ).join('');
+    option.value=s.id;
+    option.textContent=
+      `${formatTime(s.start_time)} - ${formatTime(s.end_time)} — ${coach?.name||'Coach'}`;
+
+    sel.appendChild(option);
+
+  });
 
 }
+
 
 function editCoach(id){
 
