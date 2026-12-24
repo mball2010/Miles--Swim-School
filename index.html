@@ -1650,63 +1650,60 @@ document.getElementById('lessonDate')
 
   .addEventListener('change',refreshTimes);
 
-document.getElementById('bookingForm').addEventListener('submit',e=>{
+document.getElementById('bookingForm').addEventListener('submit',async e=>{
 
   e.preventDefault();
 
-  let slotId=lessonTime.value;
+  const slotId=lessonTime.value;
+  const contactInfo=contact.value.trim();
 
-  let slot=data.slots.find(s=>s.id===slotId);
-
-  if(!slot){
-
-    formMessage.textContent='Please choose an available time.';
-
+  if(!slotId||!contactInfo){
+    formMessage.textContent='Please complete all required fields.';
     return;
-
   }
 
-  if(data.requests.some(r=>
+  const isEmail=/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contactInfo);
 
-    r.slotId===slotId&&r.status!=='declined'
+  const {data:slot,error:slotError}=await supabaseClient
+    .from('availability')
+    .select('id,lesson_date,location_id,status')
+    .eq('id',slotId)
+    .eq('status','available')
+    .maybeSingle();
 
-  )){
-
-    formMessage.textContent='That time is no longer available.';
-
-    refreshTimes();
-
+  if(slotError||!slot){
+    formMessage.textContent='This time is no longer available.';
+    await refreshTimes();
     return;
-
   }
 
-  data.requests.push({
+  const {error}=await supabaseClient
+    .from('lesson_requests')
+    .insert({
+      availability_id:slot.id,
+      parent_name:parentName.value,
+      parent_email:isEmail?contactInfo:null,
+      parent_phone:isEmail?null:contactInfo,
+      lesson_type_id:lessonType.value,
+      location_id:slot.location_id,
+      preferred_date:slot.lesson_date,
+      message:'Student: '+studentName.value+'\nNotes: '+notes.value,
+      status:'pending'
+    });
 
-    id:'r'+Date.now(),
+  if(error){
+    formMessage.textContent='Error: '+error.message;
+    return;
+  }
 
-    slotId,
+  e.target.reset();
 
-    parent:parentName.value,
+  formMessage.textContent=
+    'Your lesson request was submitted successfully! It is pending approval.';
 
-    contact:contact.value,
+  await refreshTimes();
 
-    student:studentName.value,
-
-    coachId:coachSelect.value,
-
-    location:locationSelect.value,
-
-    date:slot.date,
-
-    time:slot.time,
-
-    type:lessonType.value,
-
-    notes:notes.value,
-
-    status:'pending'
-
-  });
+});
 
   e.target.reset();
 
