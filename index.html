@@ -1302,6 +1302,16 @@ async function renderRequests(){
     return;
   }
 
+  const pendingCount = document.getElementById(
+    "pending-request-count"
+  );
+
+  if(pendingCount){
+    pendingCount.textContent = data.filter(
+      r => r.status === "pending"
+    ).length;
+  }
+
   if(!data.length){
     list.textContent = "No requests found.";
     return;
@@ -1309,65 +1319,33 @@ async function renderRequests(){
 
   list.innerHTML = data.map(r => `
     <div class="request">
+
       <h3>${esc(r.parent_name)}</h3>
+
       <p>Email: ${esc(r.parent_email)}</p>
+
       <p>Date: ${esc(r.preferred_date)}</p>
+
       <p>Message: ${esc(r.message || "")}</p>
+
       <p>Status: ${esc(r.status)}</p>
+
+      ${r.status === "pending" ? `
+        <button class="btn small"
+          onclick="approve('${r.id}')">
+          Approve
+        </button>
+
+        <button class="btn secondary small"
+          onclick="decline('${r.id}')">
+          Decline
+        </button>
+      ` : ""}
+
     </div>
   `).join("");
 
 }
-
-  const el=document.getElementById('requestsList');
-
-  if(!data.requests.length){
-
-    el.innerHTML='<div class="empty">No requests yet.</div>';
-
-    return;
-
-  }
-
-  el.innerHTML=data.requests.map(r=>
-
-    `<div class="request">
-
-      <div class="request-head">
-
-        <b>${esc(r.student)} · ${esc(r.date)} at ${esc(r.time)}</b>
-
-        <span class="status ${r.status}">${r.status.toUpperCase()}</span>
-
-      </div>
-
-      <div class="muted">
-
-        Parent/guardian: ${esc(r.parent)} · ${esc(r.contact)}
-
-        <br>
-
-        Coach: ${esc(data.coaches.find(c=>c.id===r.coachId)?.name||'Coach removed')}
-
-        · ${esc(r.location)} · ${esc(r.type)}
-
-      </div>
-
-      ${r.notes?`<p class="muted">${esc(r.notes)}</p>`:''}
-
-      ${r.status==='pending'?
-
-        `<button class="btn small" onclick="approve('${r.id}')">Approve</button>
-
-         <button class="btn secondary small" onclick="decline('${r.id}')">Decline</button>`:''}
-
-    </div>`
-
-  ).join('');
-
-}
-
-function render(){
 
   renderCoaches();
 
@@ -1441,27 +1419,35 @@ function deleteCoach(id){
 
 }
 
-function approve(id){
+async function approve(id){
 
-  let r=data.requests.find(x=>x.id===id);
+  const { error } = await supabaseClient
+    .from("lesson_requests")
+    .update({ status: "approved" })
+    .eq("id", id);
 
-  if(!r)return;
+  if(error){
+    alert(error.message);
+    return;
+  }
 
-  r.status='approved';
-
-  save();
+  await renderRequests();
 
 }
 
-function decline(id){
+async function decline(id){
 
-  let r=data.requests.find(x=>x.id===id);
+  const { error } = await supabaseClient
+    .from("lesson_requests")
+    .update({ status: "declined" })
+    .eq("id", id);
 
-  if(!r)return;
+  if(error){
+    alert(error.message);
+    return;
+  }
 
-  r.status='declined';
-
-  save();
+  await renderRequests();
 
 }
 
