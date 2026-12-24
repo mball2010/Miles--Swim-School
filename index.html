@@ -1167,6 +1167,27 @@ async function loadAvailabilityLocations(){
 }
 
 loadAvailabilityLocations();
+async function loadAvailabilityCoaches(){
+
+  const select=document.getElementById('availabilityCoach');
+
+  const {data:coaches,error}=await supabaseClient
+    .from('coaches')
+    .select('id,name')
+    .order('name');
+
+  if(error){
+    console.error(error.message);
+    return;
+  }
+
+  select.innerHTML='<option value="">Choose a coach</option>';
+
+  coaches.forEach(coach=>{
+    select.add(new Option(coach.name,coach.id));
+  });
+
+}
 function coachOptions(){
 
   return data.coaches.map(c=>
@@ -1213,10 +1234,7 @@ function renderCoaches(){
 
     '<option value="">Choose a coach</option>'+coachOptions();
 
-  document.getElementById('availabilityCoach').innerHTML=
-
-    coachOptions();
-
+  loadAvailabilityCoaches();
   document.getElementById('adminCoaches').innerHTML=
 
     data.coaches.map(c=>
