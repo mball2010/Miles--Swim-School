@@ -870,13 +870,11 @@ footer{
 
             <label for="lessonType">Lesson type</label>
 
-            <select id="lessonType">
+           <select id="lessonType" required>
 
-              <option>Individual lesson</option>
+  <option value="">Choose a lesson type</option>
 
-              <option>Group lesson</option>
-
-            </select>
+</select>
 
           </div>
 
@@ -1398,7 +1396,27 @@ function render(){
 
 }
 
+async function loadLessonTypes(){
+  const select=document.getElementById('lessonType');
 
+  const {data:types,error}=await supabaseClient
+    .from('lesson_types')
+    .select('id,name')
+    .order('name');
+
+  if(error){
+    select.innerHTML='<option value="">Unable to load lesson types</option>';
+    return;
+  }
+
+  select.innerHTML='<option value="">Choose a lesson type</option>';
+
+  (types||[]).forEach(type=>{
+    select.add(new Option(type.name,type.id));
+  });
+}
+
+loadLessonTypes();
 async function refreshTimes(){
 
   const date=document.getElementById('lessonDate').value;
