@@ -1143,7 +1143,30 @@ function dateKey(d){
   return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
 
 }
+async function loadAvailabilityLocations(){
 
+  const select = document.getElementById('availabilityLocation');
+
+  const { data: locations, error } = await supabaseClient
+    .from('locations')
+    .select('id, name')
+    .order('name');
+
+  if(error){
+    console.error(error.message);
+    return;
+  }
+
+  select.innerHTML =
+    '<option value="">Choose a location</option>';
+
+  locations.forEach(location=>{
+    select.add(new Option(location.name, location.id));
+  });
+
+}
+
+loadAvailabilityLocations();
 function coachOptions(){
 
   return data.coaches.map(c=>
