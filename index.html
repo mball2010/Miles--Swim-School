@@ -1255,85 +1255,83 @@ function renderCoaches(){
 
 }
 
-function renderCalendar(){
+
+async function renderCalendar(){
 
   const y=viewDate.getFullYear();
-
   const m=viewDate.getMonth();
 
   document.getElementById('monthLabel').textContent=
-
     viewDate.toLocaleDateString(undefined,{
-
       month:'long',
-
       year:'numeric'
-
     });
 
   const grid=document.getElementById('calendarGrid');
 
-  grid.innerHTML=['Sun','Mon','Tue','Wed','Thu','Fri','Sat']
-
+  grid.innerHTML=
+    ['Sun','Mon','Tue','Wed','Thu','Fri','Sat']
     .map(x=>`<div class="dow">${x}</div>`).join('');
 
-  const offset=new Date(y,m,1).getDay();
+  const {data:slots,error}=await supabaseClient
+    .from('availability')
+    .select('id,lesson_date,start_time,end_time,status')
+    .gte('lesson_date',`${y}-${String(m+1).padStart(2,'0')}-01`)
+    .lt('lesson_date',`${m===11?y+1:y}-${String(m===11?1:m+2).padStart(2,'0')}-01`)
+    .order('start_time');
 
+  if(error){
+    grid.insertAdjacentHTML(
+      'beforeend',
+      `<div>${esc(error.message)}</div>`
+    );
+    return;
+  }
+
+  const offset=new Date(y,m,1).getDay();
   const days=new Date(y,m+1,0).getDate();
 
   for(let i=0;i<offset;i++){
-
     grid.insertAdjacentHTML('beforeend','<div></div>');
-
   }
 
   for(let day=1;day<=days;day++){
 
     const d=new Date(y,m,day);
-
     const key=dateKey(d);
 
-    const isClosed=data.closed.includes(key);
+    const daySlots=(slots||[]).filter(s=>
+      s.lesson_date===key
+    );
 
-    let items=data.slots.filter(s=>s.date===key).map(s=>{
+    let items=daySlots.map(s=>{
 
-      let req=data.requests.find(r=>
+      const label=s.status==='available'?'Open':
+        s.status==='pending'?'Pending':
+        s.status==='booked'?'Booked':
+        s.status;
 
-        r.slotId===s.id&&r.status!=='declined'
+      const cls=s.status==='available'?'slot':
+        s.status==='pending'?'pending':
+        'booked';
 
-      );
-
-      let cls=req?
-
-        (req.status==='approved'?'booked':'pending'):
-
-        'slot';
-
-      let label=req?
-
-        (req.status==='approved'?'Booked':'Pending'):
-
-        'Open';
-
-      return `<span class="slot ${cls}">${esc(s.time)} · ${label}</span>`;
+      return `<span class="slot ${cls}">
+        ${esc(s.start_time)} - ${esc(s.end_time)} · ${esc(label)}
+      </span>`;
 
     }).join('');
 
     grid.insertAdjacentHTML('beforeend',
-
-      `<div class="day ${isClosed?'off':''}">
-
+      `<div class="day">
         <div class="date">${day}</div>
-
-        ${isClosed?'<span class="slot closed">Closed</span>':items}
-
+        ${items}
       </div>`
-
     );
 
   }
 
 }
+
 
 async function renderRequests(){
 
