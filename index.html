@@ -1316,7 +1316,7 @@ async function renderCalendar(){
         'booked';
 
       return `<span class="slot ${cls}">
-        ${esc(s.start_time)} - ${esc(s.end_time)} · ${esc(label)}
+        $${esc(new Date('2000-01-01T'+s.start_time).toLocaleTimeString([], {hour:'numeric',minute:'2-digit'}))} - ${esc(new Date('2000-01-01T'+s.end_time).toLocaleTimeString([], {hour:'numeric',minute:'2-digit'}))} · ${esc(label)}
       </span>`;
 
     }).join('');
